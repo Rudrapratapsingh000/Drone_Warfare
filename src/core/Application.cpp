@@ -52,10 +52,13 @@ bool Application::Initialize(int argc, char** argv, const AppOptions& options) {
 
     audio_.Initialize(config_.audio);
 
+    // Load PBR texture sets & hard-surface 3D OBJ assets before initializing arena/drone renderers
+    renderer_.Resources().LoadAllPBRMaterials(baseDir_ + "/assets/textures/pbr");
+
     // Pre-build reusable GPU meshes for all 3 drone classes and Neon Foundry
     match_.StartMatch(config_, baseDir_ + "/config/arena_neon_foundry.json");
-    arenaRenderer_.Initialize(renderer_.Resources(), match_.GetArena());
-    droneRenderer_.Initialize(renderer_.Resources());
+    arenaRenderer_.Initialize(renderer_.Resources(), match_.GetArena(), baseDir_ + "/assets");
+    droneRenderer_.Initialize(renderer_.Resources(), baseDir_ + "/assets");
 
     particles_.SetQuality(config_.graphics.particleQuality);
     smoothedFov_ = config_.graphics.fovDegrees;
@@ -77,10 +80,14 @@ bool Application::Initialize(int argc, char** argv, const AppOptions& options) {
         }
     } else if (options_.startState == "results") {
         DeployNewMatch();
-        // Run a few simulation ticks and finish to show results cleanly
-        for (int i = 0; i < 60; ++i) {
+        const bool prevBot = config_.match.botOnlyMode;
+        config_.match.botOnlyMode = true;
+        match_.StartMatch(config_, baseDir_ + "/config/arena_neon_foundry.json");
+        for (int i = 0; i < 900; ++i) {
+            if (match_.IsMatchFinished()) break;
             match_.UpdatePlaying(1.0f / 60.0f, DroneControlInput{}, playerYaw_, playerPitch_, selectedEmitter_);
         }
+        config_.match.botOnlyMode = prevBot;
         stateManager_.ForceState(GameState::Results);
     } else if (options_.botOnlyMode) {
         DeployNewMatch();
@@ -100,6 +107,8 @@ void Application::DeployNewMatch() {
     selectedEmitter_ = EmitterType::Pulse;
     cameraMode_ = CameraMode::ThirdPerson;
     camInitialized_ = false;
+    cameraShakeTimer_ = 0.0f;
+    cameraShakeMagnitude_ = 0.0f;
     showScoreboard_ = false;
     expandedMinimap_ = false;
     matchStatsRecorded_ = false;
@@ -137,6 +146,10 @@ int Application::Run() {
         RenderFrame(static_cast<float>(dt));
 
         ++frameCounter;
+        if (!options_.captureModelsDir.empty()) {
+            CaptureModelInspectionSheets();
+            break;
+        }
         if (options_.maxFrames > 0 && frameCounter >= options_.maxFrames) {
             if (!options_.capturePath.empty()) {
                 renderer_.CaptureScreenshotPNG(options_.capturePath);
@@ -292,6 +305,19 @@ void Application::FixedUpdate(float dt) {
 
 void Application::ProcessMatchEvents() {
     const auto events = match_.ConsumeEvents();
+    const Drone* player = match_.PlayerDrone();
+    auto triggerShake = [&](float mag, float dur, const glm::vec3& evPos, float maxRange) {
+        if (!config_.graphics.cameraShake || !player || !player->alive) return;
+        const float d = glm::length(evPos - player->position);
+        if (d <= maxRange) {
+            const float att = 1.0f - (d / std::max(maxRange, 1.0f)) * 0.7f;
+            if (mag * att >= cameraShakeMagnitude_ || cameraShakeTimer_ <= 0.01f) {
+                cameraShakeMagnitude_ = mag * att;
+                cameraShakeTimer_ = dur;
+            }
+        }
+    };
+
     for (const auto& ev : events) {
         switch (ev.type) {
             case MatchEvent::Type::ShotPulse:
@@ -301,14 +327,17 @@ void Application::ProcessMatchEvents() {
             case MatchEvent::Type::ShotOrb:
                 audio_.Play(SoundId::OrbShot);
                 particles_.EmitBurst(ev.position, 8, ev.color, 2.0f, 6.0f, 0.22f, 0.18f, true);
+                triggerShake(0.06f, 0.12f, ev.position, 3.0f);
                 break;
             case MatchEvent::Type::ShieldImpact:
                 audio_.Play(SoundId::ShieldImpact);
                 particles_.EmitShieldImpact(ev.position, ev.normal, ev.color);
+                triggerShake(0.11f, 0.16f, ev.position, 4.0f);
                 break;
             case MatchEvent::Type::HullImpact:
                 audio_.Play(SoundId::HullImpact);
                 particles_.EmitBurst(ev.position, 10, Palette::WarningAmber, 3.0f, 9.0f, 0.20f, 0.25f, true);
+                triggerShake(0.18f, 0.22f, ev.position, 4.0f);
                 break;
             case MatchEvent::Type::WorldImpact:
                 particles_.EmitBurst(ev.position, 8, ev.color, 2.5f, 8.0f, 0.18f, 0.25f, true);
@@ -316,6 +345,7 @@ void Application::ProcessMatchEvents() {
             case MatchEvent::Type::DroneDestroyed:
                 audio_.Play(SoundId::Explosion);
                 particles_.EmitDestruction(ev.position, ev.color);
+                triggerShake(0.28f, 0.35f, ev.position, 28.0f);
                 break;
             case MatchEvent::Type::DroneRespawned:
                 audio_.Play(SoundId::Respawn);
@@ -328,6 +358,8 @@ void Application::ProcessMatchEvents() {
             case MatchEvent::Type::SurgeActivated:
                 audio_.Play(SoundId::ShieldActivate);
                 particles_.EmitBurst(ev.position, 24, Palette::EnergyViolet, 5.0f, 14.0f, 0.35f, 0.42f, true);
+                particles_.EmitShockwaveRing(ev.position, Palette::EnergyViolet, 7.5f);
+                triggerShake(0.20f, 0.24f, ev.position, 18.0f);
                 break;
             case MatchEvent::Type::CountdownTick:
                 audio_.Play(SoundId::CountdownTick);
@@ -372,7 +404,7 @@ void Application::UpdateCamera(float dt) {
 
     if (st == GameState::MainMenu) {
         camera_.SetPerspective(46.0f, aspect, 0.12f, 160.0f);
-        camera_.LookAt({-1.65f, 2.95f, 4.95f}, {-0.60f, 1.30f, 0.0f});
+        camera_.LookAt({-1.75f, 2.65f, 5.35f}, {-0.65f, 1.38f, -0.45f});
         return;
     }
 
@@ -394,6 +426,7 @@ void Application::UpdateCamera(float dt) {
                 if (d.alive) { target = &d; break; }
             }
         }
+        camTargetDroneId_ = target->id;
 
         const float targetFov = target->precisionAim
                                     ? config_.graphics.precisionFovDegrees
@@ -407,9 +440,21 @@ void Application::UpdateCamera(float dt) {
                                                        std::sin(playerPitch_),
                                                        -std::cos(playerPitch_) * std::cos(playerYaw_)));
 
+        glm::vec3 shakeOffset(0.0f);
+        if (cameraShakeTimer_ > 0.0f) {
+            cameraShakeTimer_ = std::max(0.0f, cameraShakeTimer_ - dt);
+            if (config_.graphics.cameraShake) {
+                const float tSec = static_cast<float>(time_.TotalElapsed());
+                const float env = cameraShakeMagnitude_ * std::min(1.0f, cameraShakeTimer_ * 4.0f);
+                shakeOffset = glm::vec3(std::sin(tSec * 57.0f) * env,
+                                        std::cos(tSec * 63.0f) * env * 0.8f,
+                                        std::sin(tSec * 49.0f) * env * 0.5f);
+            }
+        }
+
         if (cameraMode_ == CameraMode::FirstPerson && target->alive) {
-            const glm::vec3 fpEye = target->position + fwd * 0.65f + glm::vec3(0.0f, 0.22f, 0.0f);
-            camera_.LookAt(fpEye, fpEye + fwd * 12.0f);
+            const glm::vec3 fpEye = target->position + fwd * 0.65f + glm::vec3(0.0f, 0.22f, 0.0f) + shakeOffset * 0.45f;
+            camera_.LookAt(fpEye, fpEye + fwd * 12.0f + shakeOffset * 0.35f);
             smoothedCamPos_ = fpEye;
             camInitialized_ = true;
         } else {
@@ -430,7 +475,7 @@ void Application::UpdateCamera(float dt) {
                 const float smooth = 1.0f - std::exp(-16.0f * dt);
                 smoothedCamPos_ += (safeEye - smoothedCamPos_) * smooth;
             }
-            camera_.LookAt(smoothedCamPos_, droneFocus + fwd * 16.0f);
+            camera_.LookAt(smoothedCamPos_ + shakeOffset, droneFocus + fwd * 16.0f + shakeOffset * 0.5f);
         }
     }
 }
@@ -488,13 +533,15 @@ void Application::RenderFrame(float /*dt*/) {
                st == GameState::Paused || st == GameState::Results) {
         arenaRenderer_.Render(match_.GetArena(), renderer_, lighting_, t);
         for (const auto& d : match_.Drones()) {
-            const bool hideLocal = (d.isPlayer && cameraMode_ == CameraMode::FirstPerson && st == GameState::Playing);
+            const bool hideLocal = (d.id == camTargetDroneId_ && cameraMode_ == CameraMode::FirstPerson &&
+                                    (st == GameState::Playing || st == GameState::Countdown));
             droneRenderer_.RenderDrone(d, renderer_, hideLocal, t);
         }
         droneRenderer_.RenderProjectiles(match_.Projectiles(), renderer_, lighting_);
         RenderDebugVolumes();
     }
 
+    renderer_.SetLighting(lighting_);
     renderer_.EndScene(particles_);
 
     UIActionRequests actions;
@@ -578,6 +625,71 @@ void Application::RecordCareerStatsIfEligible() {
     careerStats_.bestMatchScore = std::max(careerStats_.bestMatchScore, p->score);
 
     configLoader_.SaveCareerStats(baseDir_ + "/config/career_stats.json", careerStats_);
+}
+
+void Application::CaptureModelInspectionSheets() {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    fs::create_directories(options_.captureModelsDir, ec);
+
+    const std::array<DroneClass, 3> classes{DroneClass::Phantom, DroneClass::Vanguard, DroneClass::Titan};
+    const std::array<const char*, 5> viewNames{"persp", "front", "rear", "side", "top"};
+    const std::array<glm::vec3, 5> camOffsets{{
+        {-2.8f, 1.35f, -3.1f}, // 3/4 Hero perspective (front-left)
+        { 0.0f, 0.25f, -3.7f}, // Front ortho-style perspective
+        { 0.0f, 0.45f,  3.8f}, // Rear ortho-style perspective
+        {-3.8f, 0.20f,  0.0f}, // Left side view
+        { 0.0f, 4.10f,  0.08f} // Top-down silhouette view
+    }};
+
+    for (size_t c = 0; c < classes.size(); ++c) {
+        const DroneClass cls = classes[c];
+        Drone sample;
+        DroneStats st = config_.droneClasses[c];
+        sample.Initialize(0, ToString(cls), Team::Blue, cls, false, st, {0.0f, 0.0f, 0.0f}, 0.0f);
+        sample.spawnProtectionTimer = 0.0f;
+        sample.respawnMaterializeTimer = 0.0f;
+        sample.hoverOffsetY = 0.0f;
+        sample.thrusterSpin = 0.8f;
+
+        for (size_t v = 0; v < 5; ++v) {
+            LightingState ls;
+            ls.fogDensity = 0.0f;
+            ls.directional.color = {0.96f, 0.98f, 1.00f};
+            ls.directional.intensity = 1.25f;
+            ls.AddPointLight({{ 3.0f, 3.0f, -3.0f}, {0.82f, 0.95f, 1.0f}, 2.0f, 14.0f});
+            ls.AddPointLight({{-3.0f, 2.0f,  2.5f}, {1.0f, 0.84f, 0.62f}, 1.5f, 12.0f});
+
+            Camera cam;
+            cam.SetPerspective(42.0f, window_.AspectRatio(), 0.1f, 80.0f);
+            cam.LookAt(camOffsets[v], {0.0f, 0.0f, 0.0f}, (v == 4) ? glm::vec3(0.0f, 0.0f, -1.0f) : glm::vec3(0.0f, 1.0f, 0.0f));
+
+            particles_.Clear();
+            renderer_.BeginScene(cam, ls, 1.5f);
+            droneRenderer_.RenderDrone(sample, renderer_, false, 1.5f);
+            renderer_.EndScene(particles_);
+
+            const std::string outFile = options_.captureModelsDir + "/" + ToString(cls) + "_" + viewNames[v] + ".png";
+            renderer_.CaptureScreenshotPNG(outFile);
+            window_.SwapBuffers();
+        }
+    }
+
+    // Also capture Neon Foundry arena & Central Reactor architectural overview
+    {
+        LightingState ls;
+        Camera cam;
+        cam.SetPerspective(52.0f, window_.AspectRatio(), 0.15f, 200.0f);
+        cam.LookAt({-26.0f, 10.2f, 21.0f}, {0.0f, 4.6f, 0.0f});
+        particles_.Clear();
+        renderer_.BeginScene(cam, ls, 2.5f);
+        arenaRenderer_.Render(match_.GetArena(), renderer_, ls, 2.5f);
+        renderer_.SetLighting(ls);
+        renderer_.EndScene(particles_);
+        renderer_.CaptureScreenshotPNG(options_.captureModelsDir + "/arena_overview.png");
+        window_.SwapBuffers();
+    }
+    DW_LOG_INFO("App", "Captured 3D model inspection renders to " + options_.captureModelsDir);
 }
 
 void Application::Shutdown() {

@@ -28,6 +28,7 @@ struct AppOptions {
     bool disableVsync = false;
     int maxFrames = 0;
     std::string capturePath;
+    std::string captureModelsDir; // optional: renders 4-view verification sheets for Phantom/Vanguard/Titan
     std::string startState; // optional: menu, hangar, gameplay, firstperson, settings, results
 };
 
@@ -48,6 +49,7 @@ private:
     void HandleUIActions(const UIActionRequests& actions);
     void RecordCareerStatsIfEligible();
     void DeployNewMatch();
+    void CaptureModelInspectionSheets();
 
     AppOptions options_;
     GameConfig config_;
@@ -77,8 +79,11 @@ private:
     float smoothedFov_ = 75.0f;
     glm::vec3 smoothedCamPos_{0.0f, 3.0f, 8.0f};
     bool camInitialized_ = false;
+    int camTargetDroneId_ = 0;
+    float cameraShakeTimer_ = 0.0f;
+    float cameraShakeMagnitude_ = 0.0f;
 
-    float hangarYaw_ = 0.45f;
+    float hangarYaw_ = 2.65f;
     float hangarPitch_ = 0.25f;
     bool showScoreboard_ = false;
     bool expandedMinimap_ = false;

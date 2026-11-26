@@ -43,6 +43,7 @@ public:
     void EmitShieldImpact(const glm::vec3& pos, const glm::vec3& normal, const glm::vec3& color);
     void EmitDestruction(const glm::vec3& pos, const glm::vec3& teamColor);
     void EmitRespawnRings(const glm::vec3& pos, const glm::vec3& teamColor);
+    void EmitShockwaveRing(const glm::vec3& pos, const glm::vec3& color, float radius = 6.5f);
 
     void Update(float dt);
 

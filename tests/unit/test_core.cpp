@@ -5,6 +5,8 @@
 #include "core/Time.hpp"
 #include "geometry/PrimitiveMeshGenerator.hpp"
 #include "geometry/DroneMeshBuilder.hpp"
+#include "geometry/ModelLoader.hpp"
+#include "effects/ParticleSystem.hpp"
 #include "physics/CollisionSystem.hpp"
 #include "world/Arena.hpp"
 #include "ai/NavigationGraph.hpp"
@@ -277,4 +279,74 @@ TEST_CASE("Drone classes enforce distinct configured max speeds", "[physics][dro
     const float spTitan    = measureSpeed(dw::DroneClass::Titan);
     REQUIRE(spPhantom > spVanguard);
     REQUIRE(spVanguard > spTitan);
+}
+
+TEST_CASE("OBJ ModelLoader loads reconstructed drones and arena reactor with valid tangents", "[geometry][models]") {
+    const std::array<const char*, 4> paths{
+        "assets/models/drones/phantom.obj",
+        "assets/models/drones/vanguard.obj",
+        "assets/models/drones/titan.obj",
+        "assets/models/environment/central_reactor.obj"
+    };
+
+    for (const char* path : paths) {
+        dw::ModelData model;
+        REQUIRE(dw::ModelLoader::LoadOBJ(path, model));
+        REQUIRE(model.IsValid());
+        REQUIRE(model.subMeshes.size() >= 3);
+
+        for (const auto& sm : model.subMeshes) {
+            REQUIRE(sm.mesh.IsValid());
+            REQUIRE(sm.mesh.indices.size() % 3 == 0);
+            for (const auto& v : sm.mesh.vertices) {
+                REQUIRE(glm::length(v.normal) == Catch::Approx(1.0f).margin(1e-2f));
+                REQUIRE(glm::length(glm::vec3(v.tangent)) == Catch::Approx(1.0f).margin(1e-2f));
+                REQUIRE(std::abs(v.tangent.w) == Catch::Approx(1.0f).margin(1e-2f));
+            }
+        }
+    }
+}
+
+TEST_CASE("Graphics presets and extended visual settings persist correctly", "[core][graphics]") {
+    dw::GraphicsSettings g;
+    dw::Configuration::ApplyQualityPreset(g, dw::QualityLevel::Low);
+    REQUIRE_FALSE(g.enableShadows);
+    REQUIRE_FALSE(g.enableBloom);
+    REQUIRE_FALSE(g.enableAO);
+    REQUIRE(g.antiAliasing == dw::AntiAliasingMode::Off);
+
+    dw::Configuration::ApplyQualityPreset(g, dw::QualityLevel::Ultra);
+    REQUIRE(g.enableShadows);
+    REQUIRE(g.enableBloom);
+    REQUIRE(g.enableAO);
+    REQUIRE(g.shadowMapSize == 2048);
+    REQUIRE(g.antiAliasing == dw::AntiAliasingMode::MSAA_FXAA);
+
+    dw::GameConfig cfg = dw::Configuration::CreateDefaults();
+    cfg.graphics.graphicsQuality = dw::QualityLevel::Ultra;
+    dw::Configuration::ApplyQualityPreset(cfg.graphics, dw::QualityLevel::Ultra);
+    cfg.graphics.enableFog = false;
+    cfg.graphics.cameraShake = false;
+
+    const std::string tempPath = "build/test_graphics_settings.json";
+    dw::Configuration loader;
+    REQUIRE(loader.SaveUserSettings(tempPath, cfg));
+
+    dw::GameConfig reloaded = dw::Configuration::CreateDefaults();
+    REQUIRE(loader.LoadUserSettings(tempPath, reloaded));
+    REQUIRE(reloaded.graphics.graphicsQuality == dw::QualityLevel::Ultra);
+    REQUIRE(reloaded.graphics.antiAliasing == dw::AntiAliasingMode::MSAA_FXAA);
+    REQUIRE_FALSE(reloaded.graphics.enableFog);
+    REQUIRE_FALSE(reloaded.graphics.cameraShake);
+}
+
+TEST_CASE("ParticleSystem supports Ultra scaling and shockwave ring emissions", "[effects]") {
+    dw::ParticleSystem ps;
+    ps.SetQuality(dw::QualityLevel::Ultra);
+    ps.EmitShockwaveRing({0.0f, 1.0f, 0.0f}, dw::Palette::EnergyViolet, 7.5f);
+    ps.EmitDestruction({2.0f, 2.0f, 0.0f}, dw::Palette::ElectricCyan);
+    ps.Update(1.0f / 60.0f);
+    REQUIRE(ps.ActiveCount() > 80);
+    REQUIRE_FALSE(ps.AdditiveInstances().empty());
+    REQUIRE_FALSE(ps.AlphaInstances().empty());
 }

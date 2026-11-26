@@ -1,21 +1,20 @@
 # Development Progress Log — DRONE WARFARE
 
 ## Current Status
-- **Active Phase**: Phase 11 (Testing, Verification & Release Packaging Complete)
+- **Active Release**: `v2.0.0` — Visual Reconstruction & OpenGL 3.3 Core PBR Overhaul Complete
 - **Toolchain**: WinLibs GCC 16.2.0 (`x86_64-w64-mingw32`, POSIX threads, UCRT), CMake 4.4.4, Ninja 1.13.2
 - **GPU Verified**: Intel(R) Iris(R) Xe Graphics — OpenGL 3.3.0 / GLSL 3.30
-- **Measured Performance**: `308.3–699.3 FPS` (`1.45–3.26 ms` frame time, VSync off depending on active particles & F3 debug wireframes) and `60.7 FPS` (`16.6 ms`, VSync on in `dist/`) at `1280x720` High Quality preset with 8 active drones, 2048x2048 PCF shadows, and HDR bloom.
+- **Measured Performance (`1280x720`, 8 active drones)**:
+  - `Low`: `419.7 FPS` (`2.42 ms` frame time, VSync off)
+  - `Medium`: `316.2 FPS` (`3.17 ms` frame time, VSync off)
+  - `High`: `228.4 FPS` (`4.39 ms` frame time, VSync off — Cook-Torrance PBR + IBL + SSAO + 2048px PCF Shadows + HDR Bloom + FXAA)
+  - `Ultra`: `209.0 FPS` (`4.80 ms` frame time, VSync off — High + 4x MSAA + 1.35x Ultra Particles)
+  - `VSync On`: steady `60.0 FPS` (`16.67 ms`)
 
 ## Completed Milestones
-- [x] **Phase 0**: Environment audit, WinLibs x64 setup, 10 SVG design sheets + HTML browser gallery (`docs/design/index.html`), GDD, SRS, TDD, Architecture, Roadmap, Test Plan, Design Spec, Asset Manifest.
-- [x] **Phase 1**: CMake + Ninja project, Git initialization, FreeGLUT 3.8.0 + GLEW 2.3.1 OpenGL 3.3 Core window, InputManager, Logger, fixed-timestep Time, GameStateManager.
-- [x] **Phase 2**: GLSL 3.30 Core shaders (Blinn-Phong, Fresnel rim, procedural grid/panels, directional PCF shadow map, HDR bloom ping-pong, sky dome, shield Fresnel hex dome, instanced particles), RAII Mesh & Shader, Camera + Frustum culling, LightingSystem, Renderer.
-- [x] **Phase 3**: Procedural 3D `Phantom`, `Vanguard`, and `Titan` drones (`DroneMeshBuilder` + `PrimitiveMeshGenerator`) with hierarchical animation and Blue/Red team materials.
-- [x] **Phase 4**: Data-driven **Neon Foundry** (`80m x 60m x 12m`) arena, central Energy Reactor with rotating rings, North/South elevated platforms & Recharge Pads, static collision geometry, and 3D A* `NavigationGraph`.
-- [x] **Phase 5**: 3D arcade flight (`WASD`, `Space`, `LCtrl`, `LShift` boost), collision sliding, Third-Person obstructed chase camera + FOV surge, and First-Person sensor cockpit camera (`V`).
-- [x] **Phase 6**: Pulse Emitter (`1`) and Charged Energy Orb (`2`), swept projectile raycasting, shield-first damage, `[Q]` Shield Dome, `[E]` Core Surge, pooled instanced particles, and 3s respawn with 2s spawn protection.
-- [x] **Phase 7**: 7 autonomous AI bots (`ECHO-01`, `NOVA-02`, `AXIS-03` vs `RAVEN-01`, `VIPER-02`, `SPECTRE-03`, `OMEGA-04`) using staggered FSM, A* pathfinding, strict LOS perception, and Easy/Normal/Hard profiles, plus `--bot-only` spectator mode.
-- [x] **Phase 8**: Complete 4v4 Team Deathmatch rules (3s countdown, timer, score limit, Victory/Defeat/Draw, assists, K/D/Accuracy, MVP, clean match restart).
-- [x] **Phase 9**: All 10 OpenGL 2D UI screens (`Orbitron` + `ShareTechMono` via `stb_truetype`): Splash, Main Menu (live 3D hangar drone), Drone Hangar (3D turntable), Arena & Match Config, Gameplay HUD + Radar/Expanded Minimap + First-Person Visor, Pause, Settings, Tab Scoreboard, Match Results, Career Statistics, and `F3` Debug Diagnostics.
-- [x] **Phase 10**: Procedural real-time `miniaudio` synthesizer (ambient music, thruster hum, pulse/orb shots, shield/hull hits, explosions, UI clicks, victory/defeat chords) with silent fallback, plus Low/Medium/High quality presets.
-- [x] **Phase 11**: Catch2 automated unit & integration tests passing (`10/10` test cases), live GPU rendering captures verified, `docs/VIVA_GUIDE.md` authored, and standalone Windows `dist/` release packaged and verified.
+- [x] **Baseline `v1.0.0` (Phases 0–11)**: Core gameplay engine, 3D flight physics, swept raycasting, A* AI bots, 4v4 TDM lifecycle, `miniaudio` synthesizer, procedural baseline meshes, and initial 10 Catch2 unit tests (`backup-v1-baseline` Git checkpoint).
+- [x] **Visual Analysis & Asset Tooling (`v2.0.0`)**: Organized all 8 reference sheets into `docs/references/`, archived baseline captures into `docs/screenshots/before/`, created `docs/VISUAL_RECONSTRUCTION.md`, and built `tools/generate_textures.py` (14 PBR material sets) and `tools/generate_models.py` (hard-surface Wavefront `.obj` models for `Phantom`, `Vanguard`, `Titan`, and 10 modular Neon Foundry environment props).
+- [x] **OBJ Loader & Tangent Pipeline**: Implemented `ModelLoader::LoadOBJ`, extended `Vertex` with `glm::vec4 tangent` + MikkTSpace-style orthogonalized tangent calculation, created `Texture2D` / `Cubemap` (`stb_image`), packed ORM texture loader, `MaterialMapper`, and `ResourceManager` model/PBR material caches.
+- [x] **OpenGL 3.3 Core PBR, IBL, SSAO & Post-Processing**: Rewrote `scene.vert`/`scene.frag` for Cook-Torrance GGX PBR + TBN normal maps + procedural Foundry cubemap IBL + 16 point lights; implemented half-res view-space `gbuffer` + 16-tap `ssao` + bilateral `ssao_blur`; upgraded `post_composite.frag` with ACES filmic tone mapping + inline FXAA + gamma 2.2 + optional 4x MSAA FBO; fixed outward cylinder/capsule winding in `PrimitiveMeshGenerator`.
+- [x] **3D Drone & Environment Reconstruction + Visual Iteration**: Verified front/rear/side/top/persp renders of `Phantom`, `Vanguard`, and `Titan`, fixed hangar/inspection vertical stretch bug (`respawnMaterializeTimer`), recessed front core apertures cleanly, fixed first-person local drone/shield visibility, rebuilt Neon Foundry arena (Central Reactor, counter-rotating rings, glass containment, helix arcs, catwalks, orange safety railings, stairs, rotating wall fans, base portals, team banners, crates, barriers, kiosks, volumetric light shafts).
+- [x] **UI, VFX & Verification**: Upgraded explosions/shockwaves/camera shake, redesigned HUD & menus (`UIRenderer` vector icons, wing emblem, top-left circular Radar, bottom-center `[Q][E][Shift]` modules, angular First-Person canopy bezel, full Settings graphics toggles, Results MVP card), expanded Catch2 test suite to `13 test cases` (`159,173 assertions` passed), benchmarked all 4 presets, and packaged standalone `dist/`.

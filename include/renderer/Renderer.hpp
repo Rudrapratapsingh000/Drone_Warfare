@@ -8,6 +8,7 @@
 #include "renderer/Mesh.hpp"
 #include "renderer/ResourceManager.hpp"
 
+#include <array>
 #include <glm/glm.hpp>
 #include <memory>
 #include <vector>
@@ -45,6 +46,7 @@ public:
     const ResourceManager& Resources() const { return resources_; }
 
     void BeginScene(const Camera& camera, const LightingState& lighting, float elapsedSeconds);
+    void SetLighting(const LightingState& lighting) { activeLighting_ = lighting; }
     void SubmitMesh(const RenderCommand& cmd);
     void SubmitShield(const ShieldRenderCommand& cmd);
     void EndScene(const ParticleSystem& particles);
@@ -63,8 +65,10 @@ private:
     void DestroyFramebuffers();
     void InitDynamicBuffers();
     void DestroyDynamicBuffers();
+    void InitSSAOData();
 
     void RenderShadowPass(const glm::mat4& lightSpace);
+    void RenderSSAOPass(const Camera& camera);
     void RenderScenePass(const Camera& camera, const LightingState& lighting,
                          const glm::mat4& lightSpace, float elapsedSeconds);
     void RenderParticles(const Camera& camera, const ParticleSystem& particles);
@@ -76,6 +80,7 @@ private:
 
     int width_ = 1280;
     int height_ = 720;
+    int msaaSamples_ = 0;
 
     // Shaders (owned by ResourceManager)
     Shader* sceneShader_ = nullptr;
@@ -83,6 +88,9 @@ private:
     Shader* skyShader_ = nullptr;
     Shader* shieldShader_ = nullptr;
     Shader* particleShader_ = nullptr;
+    Shader* gbufferShader_ = nullptr;
+    Shader* ssaoShader_ = nullptr;
+    Shader* ssaoBlurShader_ = nullptr;
     Shader* brightShader_ = nullptr;
     Shader* blurShader_ = nullptr;
     Shader* compositeShader_ = nullptr;
@@ -96,10 +104,24 @@ private:
     unsigned int shadowFbo_ = 0;
     unsigned int shadowDepthTex_ = 0;
 
-    // Scene HDR/Color FBO & Bloom ping-pong FBOs
+    // View-space Normal/Depth GBuffer + Half-Res SSAO + Blur FBOs
+    unsigned int gbufferFbo_ = 0;
+    unsigned int gNormalDepthTex_ = 0;
+    unsigned int gDepthRbo_ = 0;
+    unsigned int ssaoFbo_ = 0;
+    unsigned int ssaoColorTex_ = 0;
+    unsigned int ssaoBlurFbo_ = 0;
+    unsigned int ssaoBlurTex_ = 0;
+    unsigned int ssaoNoiseTex_ = 0;
+    std::array<glm::vec3, 16> ssaoKernel_{};
+
+    // Scene HDR/Color FBO, optional MSAA FBO & Bloom ping-pong FBOs
     unsigned int sceneFbo_ = 0;
     unsigned int sceneColorTex_ = 0;
     unsigned int sceneDepthRbo_ = 0;
+    unsigned int msaaSceneFbo_ = 0;
+    unsigned int msaaColorRbo_ = 0;
+    unsigned int msaaDepthRbo_ = 0;
     unsigned int pingPongFbo_[2]{0, 0};
     unsigned int pingPongTex_[2]{0, 0};
     unsigned int screenQuadVao_ = 0;
@@ -120,6 +142,7 @@ private:
 
     std::vector<RenderCommand> opaqueQueue_;
     std::vector<RenderCommand> transparentQueue_;
+    std::vector<RenderCommand> additiveQueue_;
     std::vector<ShieldRenderCommand> shieldQueue_;
 
     struct DebugVertex {

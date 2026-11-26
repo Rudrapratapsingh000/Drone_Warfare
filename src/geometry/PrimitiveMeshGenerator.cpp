@@ -56,6 +56,7 @@ MeshData PrimitiveMeshGenerator::CreateCuboid(const glm::vec3& h) {
     PushQuad(m, {-x, y, z}, {x, y, z}, {x, y, -z}, {-x, y, -z}, {0, 1, 0});
     // -Y bottom
     PushQuad(m, {-x, -y, -z}, {x, -y, -z}, {x, -y, z}, {-x, -y, z}, {0, -1, 0});
+    m.ComputeTangents();
     return m;
 }
 
@@ -107,6 +108,7 @@ MeshData PrimitiveMeshGenerator::CreateBevelledPanel(const glm::vec3& h, float b
     PushTri(m, {ix, -iy, -h.z}, {h.x, -iy, -iz}, {ix, -h.y, -iz});
     PushTri(m, {-h.x, -iy, -iz}, {-ix, -iy, -h.z}, {-ix, -h.y, -iz});
 
+    m.ComputeTangents();
     return m;
 }
 
@@ -138,6 +140,7 @@ MeshData PrimitiveMeshGenerator::CreateUVSphere(float radius, int sectors, int s
             }
         }
     }
+    m.ComputeTangents();
     return m;
 }
 
@@ -161,7 +164,7 @@ MeshData PrimitiveMeshGenerator::CreateCylinder(float rBot, float rTop, float he
         const uint32_t t0 = b0 + 1;
         const uint32_t b1 = b0 + 2;
         const uint32_t t1 = b0 + 3;
-        m.indices.insert(m.indices.end(), {b0, b1, t1, b0, t1, t0});
+        m.indices.insert(m.indices.end(), {b0, t1, b1, b0, t0, t1});
     }
 
     if (capped) {
@@ -190,6 +193,7 @@ MeshData PrimitiveMeshGenerator::CreateCylinder(float rBot, float rTop, float he
             }
         }
     }
+    m.ComputeTangents();
     return m;
 }
 
@@ -221,6 +225,7 @@ MeshData PrimitiveMeshGenerator::CreateTorus(float majorR, float minorR, int maj
             m.indices.insert(m.indices.end(), {a, b, a + 1, a + 1, b, b + 1});
         }
     }
+    m.ComputeTangents();
     return m;
 }
 
@@ -259,9 +264,10 @@ MeshData PrimitiveMeshGenerator::CreateCapsule(float radius, float cylHeight, in
         for (int j = 0; j < slices; ++j) {
             const uint32_t a = static_cast<uint32_t>(r * stride + j);
             const uint32_t b = a + static_cast<uint32_t>(stride);
-            m.indices.insert(m.indices.end(), {a, a + 1, b, a + 1, b + 1, b});
+            m.indices.insert(m.indices.end(), {a, b, a + 1, a + 1, b, b + 1});
         }
     }
+    m.ComputeTangents();
     return m;
 }
 
@@ -291,6 +297,7 @@ MeshData PrimitiveMeshGenerator::CreateCircularRing(float innerR, float outerR, 
         PushFlatQuad(m, out0B, out1B, out1T, out0T);
         PushFlatQuad(m, in1B, in0B, in0T, in1T);
     }
+    m.ComputeTangents();
     return m;
 }
 
@@ -351,6 +358,7 @@ MeshData PrimitiveMeshGenerator::CreateCustomPolygon(const std::vector<glm::vec2
                      {a.x,  halfH, a.y});
     }
 
+    m.ComputeTangents();
     return m;
 }
 

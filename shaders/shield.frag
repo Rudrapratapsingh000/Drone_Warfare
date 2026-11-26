@@ -1,7 +1,7 @@
 #version 330 core
+in vec2 vUV;
 in vec3 vWorldPos;
 in vec3 vNormal;
-in vec2 vUV;
 
 uniform vec3 uCameraPos;
 uniform vec3 uColor;
@@ -11,20 +11,31 @@ uniform float uHitPulse;
 
 out vec4 FragColor;
 
+// True hexagonal lattice distance
+float HexDist(vec2 p) {
+    p = abs(p);
+    float c = dot(p, normalize(vec2(1.0, 1.7320508)));
+    return max(c, p.x);
+}
+
 void main() {
     vec3 N = normalize(vNormal);
     vec3 V = normalize(uCameraPos - vWorldPos);
-    float fresnel = pow(1.0 - abs(dot(N, V)), 2.2);
+    float fresnel = pow(1.0 - abs(dot(N, V)), 2.1);
 
-    // Procedural hexagonal energy lattice pattern from UVs
-    vec2 p = vUV * vec2(18.0, 9.0);
-    p.x += step(1.0, mod(p.y, 2.0)) * 0.5;
-    vec2 f = abs(fract(p) - 0.5);
-    float hexLine = smoothstep(0.42, 0.48, max(f.x, f.y));
+    // Seamless spherical/hexagonal honeycomb tiling
+    vec2 r = vec2(1.0, 1.7320508);
+    vec2 h = r * 0.5;
+    vec2 uv = vUV * vec2(22.0, 12.0) + vec2(uTime * 0.12, 0.0);
+    vec2 a = mod(uv, r) - h;
+    vec2 b = mod(uv - h, r) - h;
+    vec2 gv = (dot(a, a) < dot(b, b)) ? a : b;
+    float edgeDist = 0.5 - HexDist(gv);
+    float hexLine = 1.0 - smoothstep(0.03, 0.09, edgeDist);
 
-    float scan = 0.7 + 0.3 * sin(vUV.y * 24.0 - uTime * 5.0);
-    float alpha = (0.14 + fresnel * 0.68 + hexLine * 0.25 + uHitPulse * 0.35) * uOpacity;
-    vec3 col = uColor * (1.0 + fresnel * 0.8 + uHitPulse * 1.4) * scan;
+    float wave = 0.72 + 0.28 * sin(vUV.y * 28.0 - uTime * 5.2);
+    float alpha = (0.10 + fresnel * 0.72 + hexLine * (0.28 + 0.25 * fresnel) + uHitPulse * 0.42) * uOpacity;
+    vec3 col = pow(uColor, vec3(2.2)) * (1.2 + fresnel * 1.6 + hexLine * 1.1 + uHitPulse * 2.0) * wave;
 
-    FragColor = vec4(col, clamp(alpha, 0.0, 0.92));
+    FragColor = vec4(col, clamp(alpha, 0.0, 0.94));
 }

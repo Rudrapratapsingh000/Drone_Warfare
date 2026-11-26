@@ -1,5 +1,12 @@
 # Changelog — DRONE WARFARE: Battle for the Core
 
+## [2.0.0] - Reference-Driven 3D Visual Reconstruction & PBR Overhaul
+- **Asset Generation Pipeline (`tools/`)**: Added `tools/generate_textures.py` producing 14 multi-map PBR sets (1024x1024 / 2048x2048 albedo, normal, metallic, roughness, AO, emissive) and `tools/generate_models.py` producing multi-material Wavefront `.obj` models for `Phantom`, `Vanguard`, `Titan`, and 10 Neon Foundry props (`central_reactor`, `reactor_ring`, `crate_heavy`, `barrier_hazard`, `wall_fan_housing`, `wall_fan_blades`, `portal_gate`, `catwalk_stairs`, `banner`, `recharge_station`).
+- **Model & Texture System**: Added `ModelLoader`, `Vertex::tangent`, `Texture2D` (sRGB albedo + CPU-packed ORM maps + anisotropic filtering), `Cubemap::CreateProceduralEnvironment`, `MaterialMapper`, and `ResourceManager` PBR/model caching.
+- **OpenGL 3.3 Core PBR & Post-Processing**: Upgraded `scene.vert`/`scene.frag` to Cook-Torrance GGX PBR + TBN normal mapping + procedural cubemap IBL + 16 point lights + true hexagonal SDF `shield.frag`; added view-space G-buffer + half-res `SSAO` + bilateral blur; upgraded `post_composite.frag` with ACES filmic tone mapping, gamma 2.2 correction, inline FXAA, and optional 4x MSAA; added `Ultra` preset and persistent `AntiAliasingMode`, `enableAO`, `enableFog`, and `cameraShake` settings.
+- **Neon Foundry & Hangar Reconstruction**: Rebuilt `ArenaRenderer` and `DroneRenderer` with detailed hangar bay interiors, animated volumetric exhaust cones, counter-rotating reactor rings, plasma helix arcs, translucent containment glass, rotating wall fans, orange catwalk safety railings, staircases, team portals, banners, kiosks, and contrasting cool-cyan/warm-amber lighting.
+- **UI/HUD & VFX Overhaul**: Added explosion shockwaves, debris sparks, camera shake, custom vector HUD/menu icons, winged emblem logo, top-left circular radar minimap, bottom-center ability cards (`[Q][E][LShift]`), angular First-Person canopy bezel, full categorized Settings toggles, Results MVP showcase, and expanded Catch2 coverage to 13 test cases (159,173 assertions).
+
 ## [1.0.0] - Complete Playable Release (Phases 0–11)
 - **Phase 0**: Audited environment, created 10-sheet SVG visual design suite (`docs/design/`), HTML gallery, and engineering documentation.
 - **Phase 1–2**: Configured CMake + Ninja + WinLibs GCC 16.2.0 x64 with FreeGLUT 3.8.0 and GLEW 2.3.1; implemented OpenGL 3.3 Core renderer with Blinn-Phong shading, Fresnel rims, directional PCF shadows, HDR bloom, sky dome, and instanced particles.

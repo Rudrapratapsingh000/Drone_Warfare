@@ -33,7 +33,14 @@ enum class AIDifficulty : uint8_t {
 enum class QualityLevel : uint8_t {
     Low    = 0,
     Medium = 1,
-    High   = 2
+    High   = 2,
+    Ultra  = 3
+};
+
+enum class AntiAliasingMode : uint8_t {
+    Off       = 0,
+    FXAA      = 1,
+    MSAA_FXAA = 2
 };
 
 enum class CameraMode : uint8_t {
@@ -140,12 +147,16 @@ struct GraphicsSettings {
     bool vsync = true;
     QualityLevel graphicsQuality = QualityLevel::High;
     QualityLevel particleQuality = QualityLevel::High;
+    AntiAliasingMode antiAliasing = AntiAliasingMode::FXAA;
     float fovDegrees = 75.0f;
     float boostFovDelta = 8.0f;
     float precisionFovDegrees = 50.0f;
     int shadowMapSize = 2048;
     bool enableShadows = true;
     bool enableBloom = true;
+    bool enableAO = true;
+    bool enableFog = true;
+    bool cameraShake = true;
     float fogDensity = 0.0105f;
 };
 
@@ -226,8 +237,18 @@ inline const char* ToString(QualityLevel q) {
         case QualityLevel::Low:    return "Low";
         case QualityLevel::Medium: return "Medium";
         case QualityLevel::High:   return "High";
+        case QualityLevel::Ultra:  return "Ultra";
     }
     return "High";
+}
+
+inline const char* ToString(AntiAliasingMode aa) {
+    switch (aa) {
+        case AntiAliasingMode::Off:       return "Off";
+        case AntiAliasingMode::FXAA:      return "FXAA";
+        case AntiAliasingMode::MSAA_FXAA: return "MSAA + FXAA";
+    }
+    return "FXAA";
 }
 
 inline const char* ToString(GameState s) {

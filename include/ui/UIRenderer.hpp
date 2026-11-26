@@ -23,6 +23,21 @@ enum class TextAlign {
     Right
 };
 
+enum class UIconKind {
+    None = 0,
+    Play,
+    Hangar,
+    Arena,
+    Gear,
+    Stats,
+    Exit,
+    Shield,
+    Surge,
+    Boost,
+    Pulse,
+    Orb
+};
+
 class UIRenderer {
 public:
     UIRenderer() = default;
@@ -51,6 +66,9 @@ public:
                   const glm::vec4& color, float arcFraction = 1.0f, float startAngle = -1.5708f);
     void DrawProgressBar(float x, float y, float w, float h, float fraction,
                          const glm::vec4& fill, const glm::vec4& bg, const glm::vec4& border);
+    void DrawTriangle(const glm::vec2& a, const glm::vec2& b, const glm::vec2& c, const glm::vec4& color);
+    void DrawWingEmblem(float cx, float cy, float scale, const glm::vec4& color);
+    void DrawIcon(UIconKind icon, float cx, float cy, float size, const glm::vec4& color);
 
     float MeasureTextWidth(FontKind font, const std::string& text, float pixelSize) const;
     void DrawString(FontKind font, const std::string& text, float x, float y, float pixelSize,
@@ -60,7 +78,13 @@ public:
     bool DrawButton(const std::string& label, float x, float y, float w, float h,
                     const glm::vec2& mousePos, bool mouseClicked,
                     const glm::vec3& accentColor = Palette::ElectricCyan,
-                    bool selected = false, bool destructive = false);
+                    bool selected = false, bool destructive = false,
+                    UIconKind icon = UIconKind::None);
+
+    bool DrawToggle(const std::string& label, bool& value,
+                    float x, float y, float w, float h,
+                    const glm::vec2& mousePos, bool mouseClicked,
+                    const glm::vec3& accentColor = Palette::ElectricCyan);
 
     bool DrawStepper(const std::string& label, const std::string& valueText,
                      float x, float y, float w, float h,

@@ -265,6 +265,100 @@ void UIRenderer::DrawProgressBar(float x, float y, float w, float h, float fract
     DrawRectOutline(x, y, w, h, 1.2f, border);
 }
 
+void UIRenderer::DrawTriangle(const glm::vec2& a, const glm::vec2& b, const glm::vec2& c, const glm::vec4& color) {
+    solidVerts_.push_back({a, {0, 0}, color});
+    solidVerts_.push_back({b, {0, 0}, color});
+    solidVerts_.push_back({c, {0, 0}, color});
+}
+
+void UIRenderer::DrawWingEmblem(float cx, float cy, float scale, const glm::vec4& color) {
+    // Winged futuristic drone logo emblem matching ref_01 & ref_07
+    DrawTriangle({cx, cy - 16.0f * scale}, {cx + 12.0f * scale, cy}, {cx, cy + 20.0f * scale}, color);
+    DrawTriangle({cx, cy - 16.0f * scale}, {cx, cy + 20.0f * scale}, {cx - 12.0f * scale, cy}, color);
+
+    for (float s : {-1.0f, 1.0f}) {
+        DrawTriangle({cx + s * 14.0f * scale, cy - 2.0f * scale},
+                     {cx + s * 68.0f * scale, cy - 22.0f * scale},
+                     {cx + s * 54.0f * scale, cy + 2.0f * scale}, color);
+        DrawTriangle({cx + s * 14.0f * scale, cy - 2.0f * scale},
+                     {cx + s * 54.0f * scale, cy + 2.0f * scale},
+                     {cx + s * 18.0f * scale, cy + 8.0f * scale}, color);
+        DrawLine(cx + s * 22.0f * scale, cy + 12.0f * scale,
+                 cx + s * 46.0f * scale, cy + 6.0f * scale, 2.2f * scale, color);
+    }
+}
+
+void UIRenderer::DrawIcon(UIconKind icon, float cx, float cy, float size, const glm::vec4& color) {
+    const float r = size * 0.48f;
+    switch (icon) {
+        case UIconKind::None:
+            break;
+        case UIconKind::Play:
+            DrawTriangle({cx - r * 0.65f, cy - r * 0.85f},
+                         {cx + r * 0.90f, cy},
+                         {cx - r * 0.65f, cy + r * 0.85f}, color);
+            break;
+        case UIconKind::Hangar:
+            DrawLine(cx - r, cy - r * 0.55f, cx + r, cy + r * 0.55f, 2.0f, color);
+            DrawLine(cx - r, cy + r * 0.55f, cx + r, cy - r * 0.55f, 2.0f, color);
+            DrawCircle(cx, cy, r * 0.34f, 10, color);
+            DrawRing(cx - r * 0.82f, cy - r * 0.45f, r * 0.30f, 1.5f, 12, color);
+            DrawRing(cx + r * 0.82f, cy - r * 0.45f, r * 0.30f, 1.5f, 12, color);
+            break;
+        case UIconKind::Arena:
+            DrawRing(cx, cy, r * 0.85f, 1.8f, 6, color);
+            DrawCircle(cx, cy, r * 0.25f, 8, color);
+            break;
+        case UIconKind::Gear:
+            DrawRing(cx, cy, r * 0.62f, 3.0f, 12, color);
+            DrawCircle(cx, cy, r * 0.22f, 8, color);
+            for (int k = 0; k < 6; ++k) {
+                const float a = static_cast<float>(k) * 1.0471975f;
+                DrawLine(cx + std::cos(a) * r * 0.55f, cy + std::sin(a) * r * 0.55f,
+                         cx + std::cos(a) * r * 0.96f, cy + std::sin(a) * r * 0.96f, 2.6f, color);
+            }
+            break;
+        case UIconKind::Stats:
+            DrawRect(cx - r * 0.82f, cy + r * 0.1f, r * 0.42f, r * 0.72f, color);
+            DrawRect(cx - r * 0.21f, cy - r * 0.45f, r * 0.42f, r * 1.27f, color);
+            DrawRect(cx + r * 0.40f, cy - r * 0.82f, r * 0.42f, r * 1.64f, color);
+            break;
+        case UIconKind::Exit:
+            DrawRectOutline(cx - r * 0.75f, cy - r * 0.75f, r * 1.1f, r * 1.5f, 1.8f, color);
+            DrawLine(cx - r * 0.1f, cy, cx + r * 0.88f, cy, 2.0f, color);
+            DrawTriangle({cx + r * 0.48f, cy - r * 0.40f},
+                         {cx + r * 0.95f, cy},
+                         {cx + r * 0.48f, cy + r * 0.40f}, color);
+            break;
+        case UIconKind::Shield:
+            DrawRing(cx, cy, r * 0.82f, 2.0f, 6, color);
+            DrawCircle(cx, cy, r * 0.32f, 6, {color.r, color.g, color.b, color.a * 0.6f});
+            break;
+        case UIconKind::Surge:
+            DrawTriangle({cx + r * 0.25f, cy - r * 0.9f},
+                         {cx - r * 0.55f, cy + r * 0.1f},
+                         {cx + r * 0.10f, cy + r * 0.1f}, color);
+            DrawTriangle({cx - r * 0.10f, cy - r * 0.1f},
+                         {cx + r * 0.55f, cy - r * 0.1f},
+                         {cx - r * 0.25f, cy + r * 0.9f}, color);
+            break;
+        case UIconKind::Boost:
+            for (float yo : {-r * 0.25f, r * 0.35f}) {
+                DrawLine(cx - r * 0.58f, cy + yo + r * 0.25f, cx, cy + yo - r * 0.35f, 2.4f, color);
+                DrawLine(cx + r * 0.58f, cy + yo + r * 0.25f, cx, cy + yo - r * 0.35f, 2.4f, color);
+            }
+            break;
+        case UIconKind::Pulse:
+            DrawRing(cx, cy, r * 0.72f, 1.8f, 16, color);
+            DrawCircle(cx, cy, r * 0.24f, 10, color);
+            break;
+        case UIconKind::Orb:
+            DrawCircle(cx, cy, r * 0.52f, 14, color);
+            DrawRing(cx, cy, r * 0.88f, 1.4f, 16, {color.r, color.g, color.b, color.a * 0.65f});
+            break;
+    }
+}
+
 float UIRenderer::MeasureTextWidth(FontKind font, const std::string& text, float pixelSize) const {
     const FontAtlas& atlas = fonts_[static_cast<size_t>(font)];
     if (!atlas.loaded) return static_cast<float>(text.size()) * pixelSize * 0.55f;
@@ -316,7 +410,8 @@ void UIRenderer::DrawString(FontKind font, const std::string& text, float x, flo
 
 bool UIRenderer::DrawButton(const std::string& label, float x, float y, float w, float h,
                             const glm::vec2& mousePos, bool mouseClicked,
-                            const glm::vec3& accentColor, bool selected, bool destructive) {
+                            const glm::vec3& accentColor, bool selected, bool destructive,
+                            UIconKind icon) {
     const bool hovered = (mousePos.x >= x && mousePos.x <= x + w && mousePos.y >= y && mousePos.y <= y + h);
     const glm::vec3 baseCol = destructive ? Palette::EnemyCrimson : accentColor;
 
@@ -332,10 +427,43 @@ bool UIRenderer::DrawButton(const std::string& label, float x, float y, float w,
     const glm::vec4 textCol = destructive ? glm::vec4(Palette::EnemyCrimson, 1.0f)
                             : (hovered || selected) ? glm::vec4(Palette::InterfaceWhite, 1.0f)
                                                     : glm::vec4(0.80f, 0.90f, 0.96f, 1.0f);
-    const float fontSize = std::clamp(h * 0.44f, 14.0f, 24.0f);
-    DrawString(FontKind::Display, label, x + 22.0f, y + h * 0.66f, fontSize, textCol, TextAlign::Left);
+    float textOffsetX = 22.0f;
+    if (icon != UIconKind::None) {
+        const glm::vec4 iconCol = destructive ? glm::vec4(Palette::EnemyCrimson, 1.0f)
+                                : (hovered || selected) ? glm::vec4(baseCol, 1.0f)
+                                                        : glm::vec4(baseCol, 0.82f);
+        DrawIcon(icon, x + 28.0f, y + h * 0.5f, std::min(22.0f, h * 0.45f), iconCol);
+        textOffsetX = 50.0f;
+    }
+    const float fontSize = std::clamp(h * 0.42f, 14.0f, 22.0f);
+    DrawString(FontKind::Display, label, x + textOffsetX, y + h * 0.66f, fontSize, textCol, TextAlign::Left);
 
     return hovered && mouseClicked;
+}
+
+bool UIRenderer::DrawToggle(const std::string& label, bool& value,
+                            float x, float y, float w, float h,
+                            const glm::vec2& mousePos, bool mouseClicked,
+                            const glm::vec3& accentColor) {
+    const float swW = 78.0f;
+    const float swH = 26.0f;
+    const float swX = x + w - swW;
+    const float swY = y + (h - swH) * 0.5f;
+
+    DrawString(FontKind::Mono, label, x, y + h * 0.66f, 16.0f, glm::vec4(Palette::InterfaceWhite, 0.95f));
+    const bool hov = (mousePos.x >= swX && mousePos.x <= swX + swW && mousePos.y >= y && mousePos.y <= y + h);
+    if (hov && mouseClicked) {
+        value = !value;
+    }
+
+    const glm::vec4 trackFill = value ? glm::vec4(accentColor * 0.35f, 0.95f) : glm::vec4(0.08f, 0.12f, 0.18f, 0.92f);
+    const glm::vec4 trackBorder = value ? glm::vec4(accentColor, 1.0f) : glm::vec4(Palette::MetallicSteel, 0.95f);
+    DrawBevelPanel(swX, swY, swW, swH, 6.0f, trackFill, trackBorder, hov ? 1.8f : 1.2f);
+    const float knobX = value ? (swX + swW - 22.0f) : (swX + 4.0f);
+    DrawRect(knobX, swY + 4.0f, 18.0f, swH - 8.0f, value ? glm::vec4(accentColor, 1.0f) : glm::vec4(0.55f, 0.65f, 0.78f, 0.9f));
+    DrawString(FontKind::Mono, value ? "ON" : "OFF", value ? (swX + 26.0f) : (swX + 52.0f), swY + 19.0f,
+               13.5f, value ? glm::vec4(Palette::InterfaceWhite, 1.0f) : glm::vec4(0.65f, 0.75f, 0.85f, 0.9f), TextAlign::Center);
+    return hov && mouseClicked;
 }
 
 bool UIRenderer::DrawStepper(const std::string& label, const std::string& valueText,

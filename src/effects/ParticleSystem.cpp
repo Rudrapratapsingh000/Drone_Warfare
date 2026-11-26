@@ -27,6 +27,7 @@ float ParticleSystem::QualityScale() const {
         case QualityLevel::Low:    return 0.35f;
         case QualityLevel::Medium: return 0.65f;
         case QualityLevel::High:   return 1.0f;
+        case QualityLevel::Ultra:  return 1.35f;
     }
     return 1.0f;
 }
@@ -134,26 +135,64 @@ void ParticleSystem::EmitShieldImpact(const glm::vec3& pos, const glm::vec3& nor
 }
 
 void ParticleSystem::EmitDestruction(const glm::vec3& pos, const glm::vec3& teamColor) {
-    // Core flash + amber fire sparks
-    EmitBurst(pos, 32, Palette::WarningAmber, 4.0f, 16.0f, 0.65f, 0.65f, true);
-    EmitBurst(pos, 22, teamColor, 3.0f, 12.0f, 0.52f, 0.55f, true);
-    // Expanding dark industrial smoke
-    EmitBurst(pos, 16, glm::vec3(0.22f, 0.25f, 0.30f), 1.5f, 6.0f, 0.95f, 1.15f, false);
+    // Blinding white-amber fireball core
+    EmitBurst(pos, 16, Palette::InterfaceWhite, 1.0f, 5.5f, 0.85f, 0.28f, true);
+    EmitBurst(pos, 34, Palette::WarningAmber, 3.5f, 14.0f, 0.72f, 0.58f, true);
+    EmitBurst(pos, 26, teamColor, 4.0f, 16.0f, 0.48f, 0.52f, true);
+    // Expanding horizontal shockwave ring
+    EmitShockwaveRing(pos, Palette::WarningAmber, 5.5f);
+    // High-velocity glowing shrapnel / dark debris sparks
+    const int debrisCount = ScaledCount(18);
+    for (int i = 0; i < debrisCount; ++i) {
+        ParticleEmitParams d;
+        d.position = pos + RandUnitVec() * 0.35f;
+        d.velocity = RandUnitVec() * RandFloat(7.0f, 18.0f) + glm::vec3(0.0f, 4.5f, 0.0f);
+        d.acceleration = glm::vec3(0.0f, -14.0f, 0.0f);
+        d.startColor = glm::vec4(0.18f, 0.22f, 0.28f, 0.95f);
+        d.endColor = glm::vec4(0.08f, 0.10f, 0.14f, 0.0f);
+        d.startSize = RandFloat(0.16f, 0.32f);
+        d.endSize = 0.08f;
+        d.lifetime = RandFloat(0.65f, 1.25f);
+        d.additive = false;
+        Emit(d);
+    }
+    // Expanding dark industrial smoke column
+    EmitBurst(pos, 22, glm::vec3(0.16f, 0.19f, 0.24f), 1.2f, 5.2f, 1.15f, 1.35f, false);
 }
 
 void ParticleSystem::EmitRespawnRings(const glm::vec3& pos, const glm::vec3& teamColor) {
-    const int n = ScaledCount(28);
+    const int n = ScaledCount(32);
     for (int i = 0; i < n; ++i) {
         const float ang = static_cast<float>(i) / static_cast<float>(n) * glm::two_pi<float>();
-        const float r = 1.25f;
+        const float r = 1.35f;
         ParticleEmitParams p;
-        p.position = pos + glm::vec3(std::cos(ang) * r, -0.5f, std::sin(ang) * r);
-        p.velocity = glm::vec3(0.0f, RandFloat(2.2f, 4.0f), 0.0f);
-        p.startColor = glm::vec4(Palette::RecoveryGreen, 0.92f);
+        p.position = pos + glm::vec3(std::cos(ang) * r, -0.55f, std::sin(ang) * r);
+        p.velocity = glm::vec3(0.0f, RandFloat(2.8f, 5.2f), 0.0f);
+        p.startColor = glm::vec4(Palette::RecoveryGreen, 0.94f);
         p.endColor = glm::vec4(teamColor, 0.0f);
-        p.startSize = 0.28f;
-        p.endSize = 0.06f;
-        p.lifetime = 0.65f;
+        p.startSize = 0.26f;
+        p.endSize = 0.05f;
+        p.lifetime = 0.72f;
+        p.additive = true;
+        Emit(p);
+    }
+}
+
+void ParticleSystem::EmitShockwaveRing(const glm::vec3& pos, const glm::vec3& color, float radius) {
+    const int n = ScaledCount(28);
+    const float spd = std::max(4.0f, radius * 2.2f);
+    for (int i = 0; i < n; ++i) {
+        const float ang = static_cast<float>(i) / static_cast<float>(n) * glm::two_pi<float>();
+        const glm::vec3 dir(std::cos(ang), 0.06f, std::sin(ang));
+        ParticleEmitParams p;
+        p.position = pos + dir * 0.25f;
+        p.velocity = dir * spd;
+        p.acceleration = -dir * (spd * 1.4f);
+        p.startColor = glm::vec4(Palette::InterfaceWhite, 0.92f);
+        p.endColor = glm::vec4(color, 0.0f);
+        p.startSize = 0.36f;
+        p.endSize = 0.14f;
+        p.lifetime = 0.42f;
         p.additive = true;
         Emit(p);
     }

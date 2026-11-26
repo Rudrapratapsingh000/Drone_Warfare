@@ -8,12 +8,16 @@
   "rendering": {
     "graphicsQuality": "High",
     "particleQuality": "High",
+    "antiAliasing": "FXAA",
     "fovDegrees": 75.0,
     "boostFovDelta": 8.0,
     "precisionFovDegrees": 50.0,
     "shadowMapSize": 2048,
     "enableShadows": true,
     "enableBloom": true,
+    "enableAO": true,
+    "enableFog": true,
+    "cameraShake": true,
     "fogDensity": 0.0105
   },
   "audio": {

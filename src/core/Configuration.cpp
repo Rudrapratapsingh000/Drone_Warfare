@@ -30,6 +30,14 @@ QualityLevel ParseQuality(const std::string& s, QualityLevel fallback) {
     if (s == "Low")    return QualityLevel::Low;
     if (s == "Medium") return QualityLevel::Medium;
     if (s == "High")   return QualityLevel::High;
+    if (s == "Ultra")  return QualityLevel::Ultra;
+    return fallback;
+}
+
+AntiAliasingMode ParseAntiAliasing(const std::string& s, AntiAliasingMode fallback) {
+    if (s == "Off")                             return AntiAliasingMode::Off;
+    if (s == "FXAA")                            return AntiAliasingMode::FXAA;
+    if (s == "MSAA + FXAA" || s == "MSAA_FXAA") return AntiAliasingMode::MSAA_FXAA;
     return fallback;
 }
 
@@ -222,13 +230,18 @@ bool Configuration::LoadAll(const std::string& configDir, GameConfig& outConfig)
         if (j.contains("rendering") && j["rendering"].is_object()) {
             const auto& r = j["rendering"];
             outConfig.graphics.graphicsQuality = ParseQuality(r.value("graphicsQuality", "High"), outConfig.graphics.graphicsQuality);
+            ApplyQualityPreset(outConfig.graphics, outConfig.graphics.graphicsQuality);
             outConfig.graphics.particleQuality = ParseQuality(r.value("particleQuality", "High"), outConfig.graphics.particleQuality);
+            outConfig.graphics.antiAliasing = ParseAntiAliasing(r.value("antiAliasing", ToString(outConfig.graphics.antiAliasing)), outConfig.graphics.antiAliasing);
             outConfig.graphics.fovDegrees = std::clamp(r.value("fovDegrees", outConfig.graphics.fovDegrees), 55.0f, 110.0f);
             outConfig.graphics.boostFovDelta = r.value("boostFovDelta", outConfig.graphics.boostFovDelta);
             outConfig.graphics.precisionFovDegrees = r.value("precisionFovDegrees", outConfig.graphics.precisionFovDegrees);
             outConfig.graphics.shadowMapSize = r.value("shadowMapSize", outConfig.graphics.shadowMapSize);
             outConfig.graphics.enableShadows = r.value("enableShadows", outConfig.graphics.enableShadows);
             outConfig.graphics.enableBloom = r.value("enableBloom", outConfig.graphics.enableBloom);
+            outConfig.graphics.enableAO = r.value("enableAO", outConfig.graphics.enableAO);
+            outConfig.graphics.enableFog = r.value("enableFog", outConfig.graphics.enableFog);
+            outConfig.graphics.cameraShake = r.value("cameraShake", outConfig.graphics.cameraShake);
             outConfig.graphics.fogDensity = r.value("fogDensity", outConfig.graphics.fogDensity);
         }
         if (j.contains("audio") && j["audio"].is_object()) {
@@ -262,6 +275,12 @@ bool Configuration::LoadUserSettings(const std::string& path, GameConfig& ioConf
     ioConfig.graphics.particleQuality = ParseQuality(j.value("particleQuality", ToString(ioConfig.graphics.particleQuality)), ioConfig.graphics.particleQuality);
     ioConfig.graphics.fovDegrees = std::clamp(j.value("fovDegrees", ioConfig.graphics.fovDegrees), 55.0f, 110.0f);
     ApplyQualityPreset(ioConfig.graphics, ioConfig.graphics.graphicsQuality);
+    ioConfig.graphics.antiAliasing = ParseAntiAliasing(j.value("antiAliasing", ToString(ioConfig.graphics.antiAliasing)), ioConfig.graphics.antiAliasing);
+    ioConfig.graphics.enableShadows = j.value("enableShadows", ioConfig.graphics.enableShadows);
+    ioConfig.graphics.enableBloom = j.value("enableBloom", ioConfig.graphics.enableBloom);
+    ioConfig.graphics.enableAO = j.value("enableAO", ioConfig.graphics.enableAO);
+    ioConfig.graphics.enableFog = j.value("enableFog", ioConfig.graphics.enableFog);
+    ioConfig.graphics.cameraShake = j.value("cameraShake", ioConfig.graphics.cameraShake);
 
     ioConfig.controls.mouseSensitivity = std::clamp(j.value("mouseSensitivity", ioConfig.controls.mouseSensitivity), 0.1f, 5.0f);
     ioConfig.controls.invertY = j.value("invertY", ioConfig.controls.invertY);
@@ -289,6 +308,12 @@ bool Configuration::SaveUserSettings(const std::string& path, const GameConfig& 
             {"fullscreen", config.graphics.fullscreen},
             {"graphicsQuality", ToString(config.graphics.graphicsQuality)},
             {"particleQuality", ToString(config.graphics.particleQuality)},
+            {"antiAliasing", ToString(config.graphics.antiAliasing)},
+            {"enableShadows", config.graphics.enableShadows},
+            {"enableBloom", config.graphics.enableBloom},
+            {"enableAO", config.graphics.enableAO},
+            {"enableFog", config.graphics.enableFog},
+            {"cameraShake", config.graphics.cameraShake},
             {"fovDegrees", config.graphics.fovDegrees},
             {"mouseSensitivity", config.controls.mouseSensitivity},
             {"invertY", config.controls.invertY},
@@ -365,17 +390,30 @@ void Configuration::ApplyQualityPreset(GraphicsSettings& graphics, QualityLevel 
         case QualityLevel::Low:
             graphics.enableShadows = false;
             graphics.enableBloom = false;
+            graphics.enableAO = false;
             graphics.shadowMapSize = 1024;
+            graphics.antiAliasing = AntiAliasingMode::Off;
             break;
         case QualityLevel::Medium:
             graphics.enableShadows = true;
             graphics.enableBloom = false;
+            graphics.enableAO = false;
             graphics.shadowMapSize = 1024;
+            graphics.antiAliasing = AntiAliasingMode::FXAA;
             break;
         case QualityLevel::High:
             graphics.enableShadows = true;
             graphics.enableBloom = true;
+            graphics.enableAO = true;
             graphics.shadowMapSize = 2048;
+            graphics.antiAliasing = AntiAliasingMode::FXAA;
+            break;
+        case QualityLevel::Ultra:
+            graphics.enableShadows = true;
+            graphics.enableBloom = true;
+            graphics.enableAO = true;
+            graphics.shadowMapSize = 2048;
+            graphics.antiAliasing = AntiAliasingMode::MSAA_FXAA;
             break;
     }
 }

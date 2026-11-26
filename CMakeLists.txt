@@ -43,6 +43,7 @@ add_library(drone_core_sim STATIC
     src/core/GameStateManager.cpp
     src/geometry/PrimitiveMeshGenerator.cpp
     src/geometry/DroneMeshBuilder.cpp
+    src/geometry/ModelLoader.cpp
     src/physics/CollisionSystem.cpp
     src/world/Arena.cpp
     src/entities/Drone.cpp
@@ -70,6 +71,8 @@ add_executable(drone_warfare
     src/platform/Window.cpp
     src/renderer/Shader.cpp
     src/renderer/Mesh.cpp
+    src/renderer/Texture.cpp
+    src/renderer/MaterialMapper.cpp
     src/renderer/Camera.cpp
     src/renderer/ResourceManager.cpp
     src/renderer/Renderer.cpp

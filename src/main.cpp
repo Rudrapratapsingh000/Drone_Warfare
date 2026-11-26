@@ -16,6 +16,10 @@ int main(int argc, char** argv) {
             opts.maxFrames = std::stoi(argv[++i]);
         } else if (arg == "--capture" && i + 1 < argc) {
             opts.capturePath = argv[++i];
+        } else if (arg == "--capture-models" && i + 1 < argc) {
+            opts.captureModelsDir = argv[++i];
+            opts.smokeTest = true;
+            opts.maxFrames = 2;
         } else if (arg == "--state" && i + 1 < argc) {
             opts.startState = argv[++i];
         } else if (arg == "--debug") {

@@ -29,7 +29,7 @@ struct LightingState {
 
     void ClearDynamicLights() { pointLights.clear(); }
     void AddPointLight(const PointLight& pl) {
-        if (pointLights.size() < 8) {
+        if (pointLights.size() < 16) {
             pointLights.push_back(pl);
         }
     }
