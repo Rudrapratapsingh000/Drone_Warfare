@@ -28,13 +28,17 @@
 
 ## Dependencies & Toolchain
 - **Compiler**: WinLibs MinGW-w64 GCC 16.2.0 (`x86_64-w64-mingw32`, UCRT, POSIX threads)
-- **Build System**: CMake 3.20+ & Ninja
-- **System SDKs**: FreeGLUT 3.8.0 (`C:\glut\freeglut-3.8.0`), GLEW 2.3.1 x64 (`C:\glew-2.3.1`)
+- **Build System**: CMake 3.20+ & Ninja (see [CMakePresets.json](CMakePresets.json) for `winlibs-release` / `winlibs-debug` presets)
+- **System SDKs**: FreeGLUT 3.8.0 (`C:\glut\freeglut-3.8.0`), GLEW 2.3.1 x64 (`C:\glew-2.3.1`) — override via CMake variables `-DFREEGLUT_SOURCE_DIR=...` and `-DGLEW_ROOT_DIR=...` if installed elsewhere
 - **Bundled Header-Only Libraries** (`third_party/`): GLM 1.0.1, nlohmann/json 3.11.3, `stb_image.h`, `stb_truetype.h`, `stb_image_write.h`, `miniaudio.h` 0.11.21, Catch2 3.7.1.
 - **Asset Generation Tools** (`tools/`): Python 3.x + NumPy + Pillow for deterministic offline generation of PBR PNG maps (`assets/textures/pbr/`) and Wavefront `.obj` hard-surface meshes (`assets/models/`).
 
 ## Build, Asset Regeneration & Run Instructions (Windows x64)
 ```powershell
+# 0. Clone the repository
+git clone https://github.com/Rudrapratapsingh000/Drone_Warfare.git
+cd Drone_Warfare
+
 # 1. Verify toolchain
 .\scripts\setup.ps1
 
@@ -42,14 +46,14 @@
 python tools/generate_textures.py
 python tools/generate_models.py
 
-# 3. Configure & build Release
+# 3. Configure & build Release (pass -Config Debug for Debug builds)
 .\scripts\build.ps1 -Config Release
 
 # 4. Run automated Catch2 unit & integration tests (13 test cases / 159,173 assertions)
-.\scripts\test.ps1
+.\scripts\test.ps1 -Config Release
 
 # 5. Launch the game (or pass -BotOnly for autonomous 4v4 spectator mode)
-.\scripts\run.ps1
+.\scripts\run.ps1 -Config Release
 
 # 6. Package standalone Windows release into dist/
 .\scripts\package.ps1
@@ -58,6 +62,17 @@ To launch the standalone packaged release directly:
 ```powershell
 .\dist\Launch_Drone_Warfare.bat
 ```
+
+## Repository Structure
+- `src/` & `include/` — Core engine (`drone_core_sim`), OpenGL 3.3 PBR renderer, AI navigation/FSM, physics, UI screens, and procedural `miniaudio` synthesizer
+- `shaders/` — GLSL 330 Core vertex/fragment shaders (GGX PBR, SSAO, bilateral blur, shadow mapping, HDR bloom/ACES composite, sky, wireframe debug)
+- `assets/` — Fonts (`Orbitron`, `Share Tech Mono`), 14 PBR texture sets (`assets/textures/pbr/`), and 13 Wavefront `.obj` drone & environment meshes (`assets/models/`)
+- `config/` — JSON configuration for match rules (`game.json`), drones (`drones.json`), AI (`ai.json`), arena (`arena_neon_foundry.json`), graphics (`graphics.json`), and controls (`controls.json`)
+- `tools/` — Deterministic Python generators for PBR textures (`generate_textures.py`) and 3D `.obj` models (`generate_models.py`)
+- `scripts/` — PowerShell setup, build, test, run, and release packaging automation
+- `tests/` — Catch2 unit & integration tests (`tests/unit/test_core.cpp`)
+- `third_party/` — Bundled single-header/amalgamated dependencies (`glm`, `nlohmann`, `stb`, `miniaudio`, `catch2`)
+- `docs/` — Architecture specs, design board SVGs/HTML gallery, reference sheets, before/after captures, changelog, and CG viva guide
 
 ## Controls
 - `W / A / S / D`: Forward / Strafe Left / Backward / Strafe Right
@@ -84,10 +99,12 @@ To launch the standalone packaged release directly:
 
 ## Architecture & Documentation
 - Visual Reconstruction Spec & Checklist: [docs/VISUAL_RECONSTRUCTION.md](docs/VISUAL_RECONSTRUCTION.md)
+- Changelog: [docs/CHANGELOG.md](docs/CHANGELOG.md)
 - Visual Design Gallery: [docs/design/index.html](docs/design/index.html)
 - Design Specification: [docs/DESIGN_SPECIFICATION.md](docs/DESIGN_SPECIFICATION.md)
 - Architecture & Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - GDD / SRS / TDD: [docs/GDD.md](docs/GDD.md), [docs/SRS.md](docs/SRS.md), [docs/TDD.md](docs/TDD.md)
+- Asset Manifest & Roadmap: [docs/ASSET_MANIFEST.md](docs/ASSET_MANIFEST.md), [docs/ROADMAP.md](docs/ROADMAP.md)
 - Test Plan & Progress: [docs/TEST_PLAN.md](docs/TEST_PLAN.md), [docs/PROGRESS.md](docs/PROGRESS.md)
 - Academic CG Viva Guide: [docs/VIVA_GUIDE.md](docs/VIVA_GUIDE.md)
 
@@ -95,3 +112,7 @@ To launch the standalone packaged release directly:
 - Offline single-player vs AI only (no online multiplayer networking).
 - Single arena (`NEON FOUNDRY`) implemented by design scope.
 - Automated verification covers Catch2 logic/geometry tests, OpenGL multi-angle model renders, and live `--bot-only` GPU frame captures; interactive manual mouse/keyboard feel should be experienced directly in `dist\drone_warfare.exe`.
+
+## License & Attribution
+- Licensed under the [MIT License](LICENSE).
+- Third-party library and font attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

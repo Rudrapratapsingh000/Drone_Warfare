@@ -1,8 +1,12 @@
-# Build directories
+# Build directories and IDE metadata
 build/
 out/
 cmake-build-*/
+.cache/
 .vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
 *.user
 *.suo
 
@@ -17,8 +21,21 @@ cmake-build-*/
 *.ilk
 dist/
 
-# User local runtime saves (keep defaults in config/)
+# Keep 3D Wavefront .obj models under assets/models/ tracked
+!assets/models/**/*.obj
+
+# Python bytecode caches (tools/)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# User local runtime saves, logs, and OS temporary files (keep defaults in config/)
 config/settings_user.json
 config/career_stats.json
 *.log
+*.tmp
+*.bak
+*.swp
 glewinfo.txt
+Thumbs.db
+.DS_Store
