@@ -1,0 +1,24 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+.vs/
+*.user
+*.suo
+
+# Compiled binaries and runtime artifacts
+*.exe
+*.dll
+*.a
+*.lib
+*.obj
+*.o
+*.pdb
+*.ilk
+dist/
+
+# User local runtime saves (keep defaults in config/)
+config/settings_user.json
+config/career_stats.json
+*.log
+glewinfo.txt

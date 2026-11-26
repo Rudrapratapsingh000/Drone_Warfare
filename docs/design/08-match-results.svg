@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#080E19"/>
+
+  <!-- Victory Banner -->
+  <rect x="0" y="0" width="1280" height="132" fill="#0D223B"/>
+  <line x1="0" y1="132" x2="1280" y2="132" stroke="#00D9FF" stroke-width="2.5"/>
+  <text x="640" y="64" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="8">VICTORY</text>
+  <text x="640" y="102" text-anchor="middle" fill="#E6F6FF" font-family="Consolas, monospace" font-size="16" letter-spacing="3">BLUE TEAM SECURED NEON FOUNDRY // FINAL SCORE 25 - 19 // DURATION 04:18</text>
+
+  <!-- Summary Cards: MVP & Player Performance -->
+  <g transform="translate(48,156)">
+    <rect width="374" height="118" rx="6" fill="#0E192B" stroke="#FFB020" stroke-width="1.8"/>
+    <text x="20" y="30" fill="#FFB020" font-family="Consolas, monospace" font-size="12" font-weight="700">MATCH MVP</text>
+    <text x="20" y="66" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800">PILOT (YOU)</text>
+    <text x="20" y="96" fill="#8FA8C8" font-family="Consolas, monospace" font-size="13">11 ELIMS | 3 DEATHS | 4 ASSISTS | 2,140 DMG</text>
+  </g>
+  <g transform="translate(453,156)">
+    <rect width="374" height="118" rx="6" fill="#0E192B" stroke="#00D9FF" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#00D9FF" font-family="Consolas, monospace" font-size="12" font-weight="700">YOUR PRECISION TELEMETRY</text>
+    <text x="20" y="66" fill="#E6F6FF" font-family="Consolas, monospace" font-size="24" font-weight="700">K/D 3.67  |  ACC 44.2%</text>
+    <text x="20" y="96" fill="#8FA8C8" font-family="Consolas, monospace" font-size="13">SHOTS FIRED: 181 | HITS: 80 | CHASSIS: VANGUARD</text>
+  </g>
+  <g transform="translate(858,156)">
+    <rect width="374" height="118" rx="6" fill="#0E192B" stroke="#4ADE80" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#4ADE80" font-family="Consolas, monospace" font-size="12" font-weight="700">TEAM SCORE BREAKDOWN</text>
+    <text x="20" y="68" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">BLUE 25</text>
+    <text x="190" y="68" fill="#8FA8C8" font-family="Consolas, monospace" font-size="18">VS</text>
+    <text x="240" y="68" fill="#FF365D" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">19 RED</text>
+    <text x="20" y="96" fill="#8FA8C8" font-family="Consolas, monospace" font-size="12">DIFFICULTY: NORMAL // SCORE LIMIT REACHED</text>
+  </g>
+
+  <!-- Team Scoreboards Side by Side -->
+  <!-- Blue Team -->
+  <g transform="translate(48,296)">
+    <rect width="576" height="310" rx="6" fill="#0B1424" stroke="#00D9FF" stroke-width="1.5"/>
+    <rect width="576" height="38" rx="6" fill="#0E2C47"/>
+    <text x="18" y="25" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">BLUE TEAM ROSTER</text>
+    <text x="556" y="25" text-anchor="end" fill="#E6F6FF" font-family="Consolas, monospace" font-size="12">E   D   A   DMG   SCORE</text>
+    <g font-family="Consolas, monospace" font-size="13">
+      <rect x="10" y="48" width="556" height="52" rx="4" fill="#133352" stroke="#00D9FF"/>
+      <text x="22" y="79" fill="#E6F6FF" font-weight="700">PILOT (YOU) [VANGUARD]</text>
+      <text x="550" y="79" text-anchor="end" fill="#00D9FF">11  03  04  2140  1300</text>
+
+      <rect x="10" y="110" width="556" height="52" rx="4" fill="#101B2E"/>
+      <text x="22" y="141" fill="#E6F6FF">ECHO-01 (AI) [PHANTOM]</text>
+      <text x="550" y="141" text-anchor="end" fill="#8FA8C8">06  05  03  1180   750</text>
+
+      <rect x="10" y="172" width="556" height="52" rx="4" fill="#101B2E"/>
+      <text x="22" y="203" fill="#E6F6FF">NOVA-02 (AI) [VANGUARD]</text>
+      <text x="550" y="203" text-anchor="end" fill="#8FA8C8">05  05  05  1040   750</text>
+
+      <rect x="10" y="234" width="556" height="52" rx="4" fill="#101B2E"/>
+      <text x="22" y="265" fill="#E6F6FF">AXIS-03 (AI) [TITAN]</text>
+      <text x="550" y="265" text-anchor="end" fill="#8FA8C8">03  06  06   920   600</text>
+    </g>
+  </g>
+
+  <!-- Red Team -->
+  <g transform="translate(656,296)">
+    <rect width="576" height="310" rx="6" fill="#0B1424" stroke="#FF365D" stroke-width="1.5"/>
+    <rect width="576" height="38" rx="6" fill="#3B1422"/>
+    <text x="18" y="25" fill="#FF365D" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800">RED TEAM ROSTER</text>
+    <text x="556" y="25" text-anchor="end" fill="#E6F6FF" font-family="Consolas, monospace" font-size="12">E   D   A   DMG   SCORE</text>
+    <g font-family="Consolas, monospace" font-size="13">
+      <rect x="10" y="48" width="556" height="52" rx="4" fill="#1A121C"/>
+      <text x="22" y="79" fill="#E6F6FF">VIPER-02 (AI) [VANGUARD]</text>
+      <text x="550" y="79" text-anchor="end" fill="#FF365D">07  06  02  1410   800</text>
+
+      <rect x="10" y="110" width="556" height="52" rx="4" fill="#14111B"/>
+      <text x="22" y="141" fill="#E6F6FF">RAVEN-01 (AI) [PHANTOM]</text>
+      <text x="550" y="141" text-anchor="end" fill="#8FA8C8">05  07  03   990   650</text>
+
+      <rect x="10" y="172" width="556" height="52" rx="4" fill="#14111B"/>
+      <text x="22" y="203" fill="#E6F6FF">SPECTRE-03 (AI) [PHANTOM]</text>
+      <text x="550" y="203" text-anchor="end" fill="#8FA8C8">04  07  04   840   600</text>
+
+      <rect x="10" y="234" width="556" height="52" rx="4" fill="#14111B"/>
+      <text x="22" y="265" fill="#E6F6FF">OMEGA-04 (AI) [TITAN]</text>
+      <text x="550" y="265" text-anchor="end" fill="#8FA8C8">03  05  05   780   550</text>
+    </g>
+  </g>
+
+  <!-- Action Buttons -->
+  <g transform="translate(340,634)">
+    <rect width="275" height="54" rx="4" fill="#0D3A54" stroke="#00D9FF" stroke-width="2"/>
+    <text x="137" y="34" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="2">PLAY AGAIN</text>
+    <rect x="325" width="275" height="54" rx="4" fill="#111C2D" stroke="#263548" stroke-width="2"/>
+    <text x="462" y="34" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">RETURN TO HANGAR</text>
+  </g>
+</svg>

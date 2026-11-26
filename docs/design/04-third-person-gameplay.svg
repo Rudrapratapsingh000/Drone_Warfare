@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080E19"/>
+      <stop offset="50%" stop-color="#13223A"/>
+      <stop offset="100%" stop-color="#0B1422"/>
+    </linearGradient>
+    <radialGradient id="beam" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E6F6FF"/>
+      <stop offset="40%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 3D Arena Background -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- Horizon Mountains / Industrial Silhouette -->
+  <polygon points="0,340 160,260 320,310 510,235 740,300 960,245 1160,295 1280,255 1280,400 0,400" fill="#0E192A"/>
+  <!-- Arena Floor Perspective -->
+  <polygon points="0,400 1280,400 1280,720 0,720" fill="#101A2B"/>
+  <g stroke="#1C314E" stroke-width="1">
+    <line x1="640" y1="400" x2="0" y2="720"/><line x1="640" y1="400" x2="260" y2="720"/>
+    <line x1="640" y1="400" x2="500" y2="720"/><line x1="640" y1="400" x2="780" y2="720"/>
+    <line x1="640" y1="400" x2="1020" y2="720"/><line x1="640" y1="400" x2="1280" y2="720"/>
+    <line x1="0" y1="450" x2="1280" y2="450"/><line x1="0" y1="530" x2="1280" y2="530"/><line x1="0" y1="630" x2="1280" y2="630"/>
+  </g>
+
+  <!-- Central Reactor Landmark in Background -->
+  <g transform="translate(880,140)">
+    <rect x="-45" y="0" width="90" height="270" fill="#17283F" stroke="#263548" stroke-width="2"/>
+    <rect x="-14" y="0" width="28" height="270" fill="#00D9FF" opacity="0.8" filter="url(#neon)"/>
+    <ellipse cx="0" cy="60" rx="68" ry="16" fill="none" stroke="#00D9FF" stroke-width="4"/>
+    <ellipse cx="0" cy="180" rx="68" ry="16" fill="none" stroke="#985BFF" stroke-width="3"/>
+    <ellipse cx="0" cy="270" rx="95" ry="22" fill="#182A42" stroke="#00D9FF" stroke-width="2.5"/>
+  </g>
+
+  <!-- Industrial Barriers -->
+  <polygon points="120,420 260,420 260,490 120,490" fill="#263548" stroke="#48617F" stroke-width="2"/>
+  <rect x="135" y="432" width="110" height="6" fill="#FFB020"/>
+  <polygon points="940,425 1100,425 1100,505 940,505" fill="#263548" stroke="#48617F" stroke-width="2"/>
+  <rect x="955" y="438" width="130" height="6" fill="#FF365D"/>
+
+  <!-- Friendly AI Drone (ECHO-01) -->
+  <g transform="translate(275,375)">
+    <rect x="-32" y="-34" width="64" height="6" fill="#182436"/><rect x="-32" y="-34" width="54" height="6" fill="#00D9FF"/>
+    <text x="0" y="-42" text-anchor="middle" fill="#00D9FF" font-family="Consolas, monospace" font-size="11">ECHO-01</text>
+    <polygon points="-28,0 0,-12 28,0 18,12 -18,12" fill="#263548" stroke="#00D9FF" stroke-width="1.5"/>
+  </g>
+
+  <!-- Targeted Enemy AI Drone (VIPER-02) -->
+  <g transform="translate(640,340)">
+    <rect x="-42" y="-46" width="84" height="7" fill="#182436"/><rect x="-42" y="-46" width="46" height="7" fill="#FF365D"/>
+    <text x="0" y="-54" text-anchor="middle" fill="#FF365D" font-family="Consolas, monospace" font-size="12" font-weight="700">VIPER-02</text>
+    <polygon points="-36,0 0,-16 36,0 24,16 -24,16" fill="#3B202C" stroke="#FF365D" stroke-width="2"/>
+    <circle cx="0" cy="0" r="7" fill="#FF365D"/>
+  </g>
+
+  <!-- Projectile Bolt Stream -->
+  <line x1="640" y1="505" x2="640" y2="346" stroke="#00D9FF" stroke-width="4" filter="url(#neon)"/>
+  <circle cx="640" cy="346" r="14" fill="url(#beam)"/>
+
+  <!-- Player 3D Drone (Third-Person Chase View) -->
+  <g transform="translate(640,545)">
+    <!-- Thruster Exhaust Plumes -->
+    <polygon points="-45,22 -25,22 -35,95" fill="#00D9FF" opacity="0.6" filter="url(#glowCyan)"/>
+    <polygon points="25,22 45,22 35,95" fill="#00D9FF" opacity="0.6" filter="url(#glowCyan)"/>
+    <!-- Side Hover Rings -->
+    <ellipse cx="-105" cy="6" rx="48" ry="15" fill="#111C2D" stroke="#00D9FF" stroke-width="3"/>
+    <ellipse cx="105" cy="6" rx="48" ry="15" fill="#111C2D" stroke="#00D9FF" stroke-width="3"/>
+    <!-- Central Rear Chassis -->
+    <polygon points="-58,-22 0,-42 58,-22 72,18 35,34 -35,34 -72,18" fill="#263548" stroke="#6884A6" stroke-width="2"/>
+    <circle cx="0" cy="2" r="18" fill="#080E19" stroke="#00D9FF" stroke-width="2.5"/>
+    <circle cx="0" cy="2" r="10" fill="#00D9FF" filter="url(#neon)"/>
+  </g>
+
+  <!-- HUD TOP-CENTER: Scoreboard & Timer -->
+  <g transform="translate(450,18)">
+    <polygon points="0,0 380,0 362,52 18,52" fill="#0B1424" fill-opacity="0.88" stroke="#263548" stroke-width="1.5"/>
+    <rect x="26" y="10" width="94" height="32" rx="3" fill="#0D2C47" stroke="#00D9FF" stroke-width="1.5"/>
+    <text x="73" y="33" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">BLUE 12</text>
+    <text x="190" y="34" text-anchor="middle" fill="#E6F6FF" font-family="Consolas, monospace" font-size="22" font-weight="700">03:24</text>
+    <rect x="260" y="10" width="94" height="32" rx="3" fill="#3B1422" stroke="#FF365D" stroke-width="1.5"/>
+    <text x="307" y="33" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800">RED 09</text>
+    <text x="190" y="70" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">TARGET SCORE: 25 ELIMINATIONS</text>
+  </g>
+
+  <!-- HUD TOP-LEFT: Player Stats & Kill Feed -->
+  <g transform="translate(24,20)">
+    <rect width="250" height="44" rx="4" fill="#0B1424" fill-opacity="0.85" stroke="#263548"/>
+    <text x="14" y="27" fill="#E6F6FF" font-family="Consolas, monospace" font-size="13">ELIMS: <tspan fill="#00D9FF" font-weight="700">05</tspan>  |  DEATHS: <tspan fill="#FF365D" font-weight="700">02</tspan></text>
+    <g transform="translate(0,58)" font-family="Consolas, monospace" font-size="12">
+      <rect width="275" height="24" rx="3" fill="#0B1424" fill-opacity="0.72"/>
+      <text x="10" y="16" fill="#00D9FF">YOU <tspan fill="#8FA8C8">[PULSE]</tspan> <tspan fill="#FF365D">RAVEN-01</tspan></text>
+      <rect y="28" width="275" height="24" rx="3" fill="#0B1424" fill-opacity="0.72"/>
+      <text x="10" y="44" fill="#00D9FF">NOVA-02 <tspan fill="#8FA8C8">[ORB]</tspan> <tspan fill="#FF365D">OMEGA-04</tspan></text>
+    </g>
+  </g>
+
+  <!-- HUD TOP-RIGHT: Radar Minimap -->
+  <g transform="translate(1168,94)">
+    <circle cx="0" cy="0" r="70" fill="#0A1322" fill-opacity="0.88" stroke="#00D9FF" stroke-width="2"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#1E3452" stroke-width="1"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#1E3452" stroke-width="1"/>
+    <polygon points="0,-10 7,8 0,4 -7,8" fill="#00D9FF"/>
+    <circle cx="-26" cy="-18" r="4" fill="#00D9FF"/>
+    <circle cx="-18" cy="24" r="4" fill="#00D9FF"/>
+    <circle cx="22" cy="-32" r="4.5" fill="#FF365D"/>
+    <circle cx="34" cy="12" r="4.5" fill="#FF365D"/>
+    <text x="0" y="-76" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="10">MINIMAP [M]</text>
+  </g>
+
+  <!-- DYNAMIC CROSSHAIR + HIT MARKER -->
+  <g transform="translate(640,340)">
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#00D9FF" stroke-width="1.5" stroke-dasharray="10 6"/>
+    <line x1="-10" y1="-10" x2="-4" y2="-4" stroke="#FFB020" stroke-width="2"/>
+    <line x1="10" y1="-10" x2="4" y2="-4" stroke="#FFB020" stroke-width="2"/>
+    <line x1="-10" y1="10" x2="-4" y2="4" stroke="#FFB020" stroke-width="2"/>
+    <line x1="10" y1="10" x2="4" y2="4" stroke="#FFB020" stroke-width="2"/>
+    <text x="34" y="5" fill="#E6F6FF" font-family="Consolas, monospace" font-size="11">34m</text>
+  </g>
+
+  <!-- HUD BOTTOM-LEFT: Hull, Shield, Boost Status -->
+  <g transform="translate(24,578)">
+    <rect width="340" height="118" rx="6" fill="#0B1424" fill-opacity="0.88" stroke="#263548" stroke-width="1.5"/>
+    <text x="16" y="28" fill="#4ADE80" font-family="Consolas, monospace" font-size="14" font-weight="700">HULL   85%</text>
+    <rect x="122" y="16" width="198" height="14" rx="2" fill="#182436"/><rect x="122" y="16" width="168" height="14" rx="2" fill="#4ADE80"/>
+    <text x="16" y="60" fill="#00D9FF" font-family="Consolas, monospace" font-size="14" font-weight="700">SHIELD 60%</text>
+    <rect x="122" y="48" width="198" height="14" rx="2" fill="#182436"/><rect x="122" y="48" width="119" height="14" rx="2" fill="#00D9FF"/>
+    <rect x="16" y="80" width="142" height="24" rx="3" fill="#142238" stroke="#00D9FF"/>
+    <text x="87" y="96" text-anchor="middle" fill="#00D9FF" font-family="Consolas, monospace" font-size="11">BOOST: READY [SHIFT]</text>
+    <rect x="170" y="80" width="150" height="24" rx="3" fill="#1C1A32" stroke="#985BFF"/>
+    <text x="245" y="96" text-anchor="middle" fill="#985BFF" font-family="Consolas, monospace" font-size="11">CAMERA: 3RD PERSON [V]</text>
+  </g>
+
+  <!-- HUD BOTTOM-RIGHT: Emitter, Energy & Abilities -->
+  <g transform="translate(916,578)">
+    <rect width="340" height="118" rx="6" fill="#0B1424" fill-opacity="0.88" stroke="#263548" stroke-width="1.5"/>
+    <text x="16" y="28" fill="#E6F6FF" font-family="Consolas, monospace" font-size="14" font-weight="700">PULSE EMITTER [1] | ORB [2]</text>
+    <text x="16" y="60" fill="#985BFF" font-family="Consolas, monospace" font-size="14" font-weight="700">ENERGY 80%</text>
+    <rect x="122" y="48" width="198" height="14" rx="2" fill="#182436"/><rect x="122" y="48" width="158" height="14" rx="2" fill="#985BFF"/>
+    <rect x="16" y="80" width="146" height="24" rx="3" fill="#102C3D" stroke="#00D9FF"/>
+    <text x="89" y="96" text-anchor="middle" fill="#00D9FF" font-family="Consolas, monospace" font-size="11">[Q] SHIELD READY</text>
+    <rect x="174" y="80" width="150" height="24" rx="3" fill="#2A2018" stroke="#FFB020"/>
+    <text x="249" y="96" text-anchor="middle" fill="#FFB020" font-family="Consolas, monospace" font-size="11">[E] SURGE CD: 2.4s</text>
+  </g>
+</svg>

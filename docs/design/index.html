@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRONE WARFARE — Battle for the Core | Visual Design Gallery</title>
+  <style>
+    :root {
+      --void: #080E19;
+      --panel: #0D1728;
+      --steel: #263548;
+      --cyan: #00D9FF;
+      --crimson: #FF365D;
+      --violet: #985BFF;
+      --amber: #FFB020;
+      --white: #E6F6FF;
+      --green: #4ADE80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #102038 0%, var(--void) 60%);
+      color: var(--white);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      padding: 28px 40px;
+      border-bottom: 1px solid var(--steel);
+      background: rgba(8, 14, 25, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--cyan);
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+    .palette-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      font-family: Consolas, monospace;
+      font-size: 11px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 40px 64px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(560px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+    .card-header {
+      padding: 14px 18px;
+      background: #0B1422;
+      border-bottom: 1px solid var(--steel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      color: var(--white);
+    }
+    .card-header span {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+    .card-media {
+      background: #060B14;
+      cursor: zoom-in;
+      display: block;
+    }
+    .card-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .card-body {
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #B4C8E0;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 15, 0.94);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border: 1px solid var(--cyan);
+      border-radius: 6px;
+      box-shadow: 0 0 40px rgba(0, 217, 255, 0.2);
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      header, main { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>DRONE WARFARE — BATTLE FOR THE CORE</h1>
+      <p>AUTONOMOUS VISUAL DESIGN PACKAGE // 10 TECHNICAL BLUEPRINTS &amp; UI WIREFRAMES</p>
+    </div>
+    <div class="palette-pills">
+      <span class="pill"><span class="swatch" style="background:#080E19"></span>#080E19</span>
+      <span class="pill"><span class="swatch" style="background:#263548"></span>#263548</span>
+      <span class="pill"><span class="swatch" style="background:#00D9FF"></span>#00D9FF</span>
+      <span class="pill"><span class="swatch" style="background:#FF365D"></span>#FF365D</span>
+      <span class="pill"><span class="swatch" style="background:#985BFF"></span>#985BFF</span>
+      <span class="pill"><span class="swatch" style="background:#FFB020"></span>#FFB020</span>
+      <span class="pill"><span class="swatch" style="background:#E6F6FF"></span>#E6F6FF</span>
+      <span class="pill"><span class="swatch" style="background:#4ADE80"></span>#4ADE80</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <article class="card">
+        <div class="card-header"><h2>01 // MAIN MENU</h2><span>01-main-menu.svg</span></div>
+        <div class="card-media" onclick="openModal('01-main-menu.svg')"><img src="01-main-menu.svg" alt="Main Menu Design" /></div>
+        <div class="card-body">Hangar backdrop with live rotating 3D Vanguard drone over glowing platform, winged emblem, and left-aligned cyan navigation buttons.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>02 // PROCEDURAL DRONE MODELS</h2><span>02-drone-models.svg</span></div>
+        <div class="card-media" onclick="openModal('02-drone-models.svg')"><img src="02-drone-models.svg" alt="Drone Models" /></div>
+        <div class="card-body">Silhouette, mesh composition, and balanced stats for Phantom (Scout), Vanguard (Assault), and Titan (Heavy, shown in Red variant).</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>03 // NEON FOUNDRY ARENA BLUEPRINT</h2><span>03-arena-blueprint.svg</span></div>
+        <div class="card-media" onclick="openModal('03-arena-blueprint.svg')"><img src="03-arena-blueprint.svg" alt="Arena Blueprint" /></div>
+        <div class="card-body">Scaled 80m x 60m x 12m symmetrical 4v4 TDM blueprint with central Energy Reactor, North/South elevated platforms, recharge pads, and cover.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>04 // THIRD-PERSON GAMEPLAY HUD</h2><span>04-third-person-gameplay.svg</span></div>
+        <div class="card-media" onclick="openModal('04-third-person-gameplay.svg')"><img src="04-third-person-gameplay.svg" alt="Third Person Gameplay" /></div>
+        <div class="card-body">Third-person chase perspective showing team scoreboard, kill feed, radar minimap, dynamic crosshair, and hull/shield/energy/ability bars.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>05 // FIRST-PERSON SENSOR CAMERA</h2><span>05-first-person-gameplay.svg</span></div>
+        <div class="card-media" onclick="openModal('05-first-person-gameplay.svg')"><img src="05-first-person-gameplay.svg" alt="First Person Gameplay" /></div>
+        <div class="card-body">Forward-sensor cockpit overlay featuring compass tape, pitch ladder, speed/altitude telemetry, target range lock, and visor brackets.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>06 // DRONE HANGAR INTERFACE</h2><span>06-drone-hangar.svg</span></div>
+        <div class="card-media" onclick="openModal('06-drone-hangar.svg')"><img src="06-drone-hangar.svg" alt="Drone Hangar" /></div>
+        <div class="card-body">Interactive 3D turntable preview with Phantom, Vanguard, and Titan selection cards, live stat bars, emitter details, and Equip persistence.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>07 // COMBAT VFX &amp; PARTICLES</h2><span>07-combat-effects.svg</span></div>
+        <div class="card-media" onclick="openModal('07-combat-effects.svg')"><img src="07-combat-effects.svg" alt="Combat VFX" /></div>
+        <div class="card-body">Eight pooled VFX categories: Fresnel energy shield dome, pulse/orb trails, explosions, thruster plumes, impacts, reactor beam, respawn rings, debris.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>08 // MATCH RESULTS SCREEN</h2><span>08-match-results.svg</span></div>
+        <div class="card-media" onclick="openModal('08-match-results.svg')"><img src="08-match-results.svg" alt="Match Results" /></div>
+        <div class="card-body">Victory/Defeat/Draw banner, MVP highlight, player K/D and accuracy summary, full 4v4 scoreboard, and Play Again / Return to Hangar actions.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>09 // SETTINGS INTERFACE</h2><span>09-settings-interface.svg</span></div>
+        <div class="card-media" onclick="openModal('09-settings-interface.svg')"><img src="09-settings-interface.svg" alt="Settings Interface" /></div>
+        <div class="card-body">Display resolution, fullscreen, graphics/particle quality, FOV, mouse sensitivity, audio volumes, AI difficulty, and JSON persistence controls.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header"><h2>10 // COLOR PALETTE &amp; MATERIALS</h2><span>10-color-palette.svg</span></div>
+        <div class="card-media" onclick="openModal('10-color-palette.svg')"><img src="10-color-palette.svg" alt="Color Palette" /></div>
+        <div class="card-body">Eight canonical palette tokens, GLSL Blinn-Phong metallic steel definitions, emissive rules, and exponential atmospheric fog calibration.</div>
+      </article>
+    </div>
+  </main>
+
+  <div id="modal" class="modal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modal').classList.add('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+    });
+  </script>
+</body>
+</html>

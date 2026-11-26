@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#080E19"/>
+
+  <text x="48" y="46" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="3">10 // VISUAL DESIGN SYSTEM &amp; COLOR PALETTE</text>
+  <text x="48" y="72" fill="#00D9FF" font-family="Consolas, monospace" font-size="13" letter-spacing="2">CORE MATERIAL TOKENS, TEAM ACCENTS, SEMANTIC FEEDBACK &amp; HUD CONTRAST STANDARDS</text>
+  <line x1="48" y1="90" x2="1232" y2="90" stroke="#263548" stroke-width="1.5"/>
+
+  <!-- 8 Swatch Cards (2 Rows x 4 Columns) -->
+  <g transform="translate(48,118)" font-family="Consolas, monospace">
+    <!-- 1: Void Black -->
+    <g>
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#263548"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#080E19" stroke="#32465E"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">VOID BLACK</text>
+      <text x="16" y="160" fill="#00D9FF" font-size="13">#080E19 // RGB(8, 14, 25)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Sky abyss, fog, deep UI backdrop</text>
+    </g>
+    <!-- 2: Metallic Steel -->
+    <g transform="translate(302,0)">
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#263548"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#263548" stroke="#48617F"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">METALLIC STEEL</text>
+      <text x="16" y="160" fill="#00D9FF" font-size="13">#263548 // RGB(38, 53, 72)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Drone armor, foundry structures</text>
+    </g>
+    <!-- 3: Electric Cyan -->
+    <g transform="translate(604,0)">
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#00D9FF"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#00D9FF"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">ELECTRIC CYAN</text>
+      <text x="16" y="160" fill="#00D9FF" font-size="13">#00D9FF // RGB(0, 217, 255)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Blue team, shields, primary HUD</text>
+    </g>
+    <!-- 4: Enemy Crimson -->
+    <g transform="translate(906,0)">
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#FF365D"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#FF365D"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">ENEMY CRIMSON</text>
+      <text x="16" y="160" fill="#FF365D" font-size="13">#FF365D // RGB(255, 54, 93)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Red team drones, threat cues</text>
+    </g>
+
+    <!-- Row 2 -->
+    <!-- 5: Energy Violet -->
+    <g transform="translate(0,214)">
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#985BFF"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#985BFF"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">ENERGY VIOLET</text>
+      <text x="16" y="160" fill="#985BFF" font-size="13">#985BFF // RGB(152, 91, 255)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Energy bar, charged orbs, rings</text>
+    </g>
+    <!-- 6: Warning Amber -->
+    <g transform="translate(302,214)">
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#FFB020"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#FFB020"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">WARNING AMBER</text>
+      <text x="16" y="160" fill="#FFB020" font-size="13">#FFB020 // RGB(255, 176, 32)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Industrial trim, low hull, sparks</text>
+    </g>
+    <!-- 7: Interface White -->
+    <g transform="translate(604,214)">
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#263548"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#E6F6FF"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">INTERFACE WHITE</text>
+      <text x="16" y="160" fill="#00D9FF" font-size="13">#E6F6FF // RGB(230, 246, 255)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Primary typography, core hot-center</text>
+    </g>
+    <!-- 8: Recovery Green -->
+    <g transform="translate(906,214)">
+      <rect width="276" height="190" rx="8" fill="#0E192B" stroke="#4ADE80"/>
+      <rect x="14" y="14" width="248" height="96" rx="6" fill="#4ADE80"/>
+      <text x="16" y="138" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">RECOVERY GREEN</text>
+      <text x="16" y="160" fill="#4ADE80" font-size="13">#4ADE80 // RGB(74, 222, 128)</text>
+      <text x="16" y="178" fill="#8FA8C8" font-size="11">Hull integrity, recharge pads</text>
+    </g>
+  </g>
+
+  <!-- Material & Lighting Standards Strip -->
+  <g transform="translate(48,548)">
+    <rect width="1184" height="128" rx="6" fill="#0C1524" stroke="#263548"/>
+    <text x="24" y="34" fill="#00D9FF" font-family="Consolas, monospace" font-size="14" font-weight="700">GLSL BLINN-PHONG &amp; PROCEDURAL MATERIAL PIPELINE</text>
+    <text x="24" y="64" fill="#E6F6FF" font-family="Consolas, monospace" font-size="12">- Metallic Steel Armor: Diffuse #263548, Specular (0.65, 0.78, 0.90), Shininess 64, Fresnel Rim + Procedural Panel Seams</text>
+    <text x="24" y="88" fill="#E6F6FF" font-family="Consolas, monospace" font-size="12">- Emissive Cores &amp; Strips: Unlit Emissive Boost + Additive Halo Sprites + Optional FBO Bloom Pass (High Quality Preset)</text>
+    <text x="24" y="112" fill="#8FA8C8" font-family="Consolas, monospace" font-size="12">- Atmospheric Depth Fog: Exponential Squared Fog toward #080E19 (Density 0.011) ensuring instant Blue/Red readability</text>
+  </g>
+</svg>

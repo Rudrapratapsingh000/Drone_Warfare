@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="visor" cx="50%" cy="50%" r="65%">
+      <stop offset="60%" stop-color="#080E19" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0.16"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 3D Scene View from Forward Sensor -->
+  <rect width="1280" height="720" fill="#0A1322"/>
+  <polygon points="0,380 1280,380 1280,720 0,720" fill="#101B2D"/>
+  <!-- Central Reactor Corridor -->
+  <rect x="595" y="140" width="90" height="240" fill="#172A45" stroke="#263548"/>
+  <rect x="624" y="140" width="32" height="240" fill="#00D9FF" opacity="0.8"/>
+  <!-- Enemy Target Centered in Sensor Reticle -->
+  <g transform="translate(640,350)">
+    <polygon points="-45,0 0,-20 45,0 30,18 -30,18" fill="#3B202C" stroke="#FF365D" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="8" fill="#FF365D"/>
+  </g>
+
+  <!-- First-Person Sensor Visor Overlay -->
+  <rect width="1280" height="720" fill="url(#visor)"/>
+  <!-- Corner Sensor Brackets -->
+  <path d="M 40,90 L 40,40 L 110,40" fill="none" stroke="#00D9FF" stroke-width="2.5"/>
+  <path d="M 1240,90 L 1240,40 L 1170,40" fill="none" stroke="#00D9FF" stroke-width="2.5"/>
+  <path d="M 40,630 L 40,680 L 110,680" fill="none" stroke="#00D9FF" stroke-width="2.5"/>
+  <path d="M 1240,630 L 1240,680 L 1170,680" fill="none" stroke="#00D9FF" stroke-width="2.5"/>
+
+  <!-- Artificial Horizon & Pitch Ladder -->
+  <g transform="translate(640,360)" stroke="#00D9FF" stroke-opacity="0.65" fill="none">
+    <circle cx="0" cy="0" r="145" stroke-width="1" stroke-dasharray="10 12"/>
+    <line x1="-210" y1="0" x2="-155" y2="0" stroke-width="2"/>
+    <line x1="155" y1="0" x2="210" y2="0" stroke-width="2"/>
+    <line x1="-90" y1="-60" x2="-55" y2="-60" stroke-width="1.2"/><line x1="55" y1="-60" x2="90" y2="-60" stroke-width="1.2"/>
+    <line x1="-90" y1="60" x2="-55" y2="60" stroke-width="1.2"/><line x1="55" y1="60" x2="90" y2="60" stroke-width="1.2"/>
+    <text x="100" y="-56" fill="#00D9FF" font-family="Consolas, monospace" font-size="10">+15°</text>
+    <text x="100" y="64" fill="#00D9FF" font-family="Consolas, monospace" font-size="10">-15°</text>
+    <!-- Lock-on Target Box -->
+    <rect x="-56" y="-42" width="112" height="64" stroke="#FF365D" stroke-width="2" stroke-dasharray="14 6"/>
+    <text x="0" y="-50" text-anchor="middle" fill="#FF365D" font-family="Consolas, monospace" font-size="11" font-weight="700">LOCK: SPECTRE-03 [28.4m]</text>
+  </g>
+
+  <!-- Compass Heading Tape -->
+  <g transform="translate(640,95)">
+    <rect x="-180" y="-14" width="360" height="24" fill="#0B1424" fill-opacity="0.8" stroke="#00D9FF" stroke-opacity="0.5"/>
+    <text x="-130" y="3" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">330   |   N   |   030</text>
+    <text x="0" y="3" text-anchor="middle" fill="#00D9FF" font-family="Consolas, monospace" font-size="12" font-weight="700">HDG 004°</text>
+    <text x="80" y="3" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">060   |   E</text>
+  </g>
+
+  <!-- Left Altitude & Speed Tapes -->
+  <g transform="translate(88,240)" font-family="Consolas, monospace" font-size="12">
+    <rect width="92" height="220" fill="#0B1424" fill-opacity="0.72" stroke="#00D9FF" stroke-opacity="0.4"/>
+    <text x="12" y="26" fill="#8FA8C8">SPD m/s</text>
+    <text x="12" y="114" fill="#00D9FF" font-size="18" font-weight="700">12.4</text>
+    <text x="12" y="198" fill="#4ADE80">BOOST OK</text>
+  </g>
+  <g transform="translate(1100,240)" font-family="Consolas, monospace" font-size="12">
+    <rect width="92" height="220" fill="#0B1424" fill-opacity="0.72" stroke="#00D9FF" stroke-opacity="0.4"/>
+    <text x="12" y="26" fill="#8FA8C8">ALT (m)</text>
+    <text x="12" y="114" fill="#00D9FF" font-size="18" font-weight="700">05.2</text>
+    <text x="12" y="198" fill="#FFB020">MAX 12m</text>
+  </g>
+
+  <!-- Scoreboard + Bottom Status Summary -->
+  <g transform="translate(470,18)">
+    <rect width="340" height="44" rx="4" fill="#0B1424" fill-opacity="0.88" stroke="#263548"/>
+    <text x="58" y="28" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">BLUE 12</text>
+    <text x="170" y="28" text-anchor="middle" fill="#E6F6FF" font-family="Consolas, monospace" font-size="18" font-weight="700">03:24</text>
+    <text x="282" y="28" text-anchor="middle" fill="#FF365D" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">RED 09</text>
+  </g>
+  <text x="640" y="694" text-anchor="middle" fill="#00D9FF" font-family="Consolas, monospace" font-size="12" letter-spacing="2">FIRST-PERSON SENSOR CAMERA [V TO TOGGLE] // HULL 85% // SHIELD 60% // ENERGY 80%</text>
+</svg>

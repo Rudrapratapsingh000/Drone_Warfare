@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080E19"/><stop offset="100%" stop-color="#111E33"/>
+    </linearGradient>
+    <radialGradient id="pedGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.5"/><stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg6)"/>
+
+  <!-- Top Header -->
+  <rect width="1280" height="72" fill="#0B1424" stroke="#263548"/>
+  <text x="48" y="45" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3">DRONE HANGAR // CHASSIS SELECTION</text>
+  <rect x="1080" y="18" width="152" height="36" rx="4" fill="#132238" stroke="#00D9FF"/>
+  <text x="1156" y="41" text-anchor="middle" fill="#00D9FF" font-family="Consolas, monospace" font-size="13" font-weight="700">BACK [ESC]</text>
+
+  <!-- Left Selector Cards -->
+  <g transform="translate(48,108)">
+    <!-- PHANTOM -->
+    <g>
+      <rect width="310" height="122" rx="6" fill="#0E192B" stroke="#263548" stroke-width="1.5"/>
+      <text x="20" y="34" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">PHANTOM</text>
+      <text x="290" y="34" text-anchor="end" fill="#985BFF" font-family="Consolas, monospace" font-size="12">SCOUT</text>
+      <text x="20" y="60" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">FAST INTERCEPTOR // 18 M/S</text>
+      <text x="20" y="88" fill="#4ADE80" font-family="Consolas, monospace" font-size="11">HULL 80 | SHIELD 40 | DMG 12</text>
+      <rect x="20" y="102" width="270" height="6" fill="#182436"/><rect x="20" y="102" width="120" height="6" fill="#985BFF"/>
+    </g>
+    <!-- VANGUARD (SELECTED) -->
+    <g transform="translate(0,144)">
+      <rect width="310" height="128" rx="6" fill="#122842" stroke="#00D9FF" stroke-width="2.5"/>
+      <rect x="0" y="0" width="6" height="128" fill="#00D9FF"/>
+      <text x="20" y="34" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800">VANGUARD</text>
+      <text x="290" y="34" text-anchor="end" fill="#4ADE80" font-family="Consolas, monospace" font-size="12" font-weight="700">EQUIPPED</text>
+      <text x="20" y="60" fill="#E6F6FF" font-family="Consolas, monospace" font-size="11">BALANCED ASSAULT // 13 M/S</text>
+      <text x="20" y="88" fill="#E6F6FF" font-family="Consolas, monospace" font-size="11">HULL 100 | SHIELD 60 | DMG 18</text>
+      <rect x="20" y="102" width="270" height="6" fill="#182436"/><rect x="20" y="102" width="190" height="6" fill="#00D9FF"/>
+    </g>
+    <!-- TITAN -->
+    <g transform="translate(0,294)">
+      <rect width="310" height="122" rx="6" fill="#0E192B" stroke="#263548" stroke-width="1.5"/>
+      <text x="20" y="34" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">TITAN</text>
+      <text x="290" y="34" text-anchor="end" fill="#FFB020" font-family="Consolas, monospace" font-size="12">HEAVY</text>
+      <text x="20" y="60" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">ARMORED GUNSHIP // 9 M/S</text>
+      <text x="20" y="88" fill="#FFB020" font-family="Consolas, monospace" font-size="11">HULL 150 | SHIELD 100 | DMG 25</text>
+      <rect x="20" y="102" width="270" height="6" fill="#182436"/><rect x="20" y="102" width="250" height="6" fill="#FFB020"/>
+    </g>
+  </g>
+
+  <!-- Center Large 3D Turntable Preview -->
+  <g transform="translate(640,360)">
+    <ellipse cx="0" cy="145" rx="220" ry="56" fill="url(#pedGlow)"/>
+    <ellipse cx="0" cy="145" rx="180" ry="42" fill="#111C2D" stroke="#00D9FF" stroke-width="2.5"/>
+    <ellipse cx="0" cy="145" rx="115" ry="25" fill="none" stroke="#985BFF" stroke-width="1.5" stroke-dasharray="10 6"/>
+    <!-- Vanguard 3D Preview -->
+    <polygon points="-55,-20 -175,-42 -192,15 -72,22" fill="#263548" stroke="#6884A6" stroke-width="2"/>
+    <polygon points="55,-20 175,-42 192,15 72,22" fill="#263548" stroke="#6884A6" stroke-width="2"/>
+    <ellipse cx="-125" cy="4" rx="44" ry="18" fill="#101A2B" stroke="#00D9FF" stroke-width="3"/>
+    <ellipse cx="125" cy="4" rx="44" ry="18" fill="#101A2B" stroke="#00D9FF" stroke-width="3"/>
+    <polygon points="-70,-35 0,-64 70,-35 84,20 42,48 -42,48 -84,20" fill="#32465E" stroke="#8FA8C8" stroke-width="2.2"/>
+    <circle cx="0" cy="-4" r="24" fill="#080E19" stroke="#00D9FF" stroke-width="2.5"/>
+    <circle cx="0" cy="-4" r="14" fill="#00D9FF"/>
+    <text x="0" y="218" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="12">DRAG TO ROTATE 3D MODEL // AUTO-TURNTABLE ACTIVE</text>
+  </g>
+
+  <!-- Right Telemetry & Stat Comparison Panel -->
+  <g transform="translate(918,108)">
+    <rect width="314" height="440" rx="6" fill="#0B1424" stroke="#263548" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#00D9FF" font-family="Consolas, monospace" font-size="14" font-weight="700">VANGUARD // TELEMETRY</text>
+    <line x1="22" y1="48" x2="292" y2="48" stroke="#263548"/>
+
+    <g transform="translate(22,78)" font-family="Consolas, monospace" font-size="12" fill="#E6F6FF">
+      <text x="0" y="0">HULL INTEGRITY</text><text x="270" y="0" text-anchor="end" fill="#4ADE80">100 HP</text>
+      <rect y="10" width="270" height="12" fill="#182436"/><rect y="10" width="180" height="12" fill="#4ADE80"/>
+
+      <text x="0" y="52">SHIELD CAPACITY</text><text x="270" y="52" text-anchor="end" fill="#00D9FF">60 SP</text>
+      <rect y="62" width="270" height="12" fill="#182436"/><rect y="62" width="162" height="12" fill="#00D9FF"/>
+
+      <text x="0" y="104">MAX FLIGHT SPEED</text><text x="270" y="104" text-anchor="end" fill="#985BFF">13.0 M/S</text>
+      <rect y="114" width="270" height="12" fill="#182436"/><rect y="114" width="195" height="12" fill="#985BFF"/>
+
+      <text x="0" y="156">ENERGY DAMAGE</text><text x="270" y="156" text-anchor="end" fill="#FFB020">18 DMG</text>
+      <rect y="166" width="270" height="12" fill="#182436"/><rect y="166" width="194" height="12" fill="#FFB020"/>
+
+      <text x="0" y="218" fill="#8FA8C8">EMITTERS:</text>
+      <text x="0" y="240">- [1] Pulse Emitter (Fast Rapid)</text>
+      <text x="0" y="260">- [2] Charged Energy Orb (Heavy)</text>
+      <text x="0" y="280">- [Q] Deflector Shield Dome</text>
+      <text x="0" y="300">- [E] Overcharge Surge</text>
+    </g>
+  </g>
+
+  <!-- Bottom Action Buttons -->
+  <g transform="translate(918,578)">
+    <rect width="314" height="58" rx="4" fill="#0D3A54" stroke="#00D9FF" stroke-width="2"/>
+    <text x="157" y="36" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="2">EQUIP VANGUARD</text>
+  </g>
+</svg>

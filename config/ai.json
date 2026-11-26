@@ -1,0 +1,38 @@
+{
+  "blueNames": ["ECHO-01", "NOVA-02", "AXIS-03"],
+  "redNames": ["RAVEN-01", "VIPER-02", "SPECTRE-03", "OMEGA-04"],
+  "blueClasses": ["Phantom", "Vanguard", "Titan"],
+  "redClasses": ["Phantom", "Vanguard", "Phantom", "Titan"],
+  "difficulties": {
+    "Easy": {
+      "reactionDelay": 0.45,
+      "aimJitterDegrees": 6.5,
+      "fireIntervalMultiplier": 1.55,
+      "strafeIntensity": 0.45,
+      "evadeThreshold": 0.25,
+      "rechargeSeekThreshold": 0.22,
+      "abilityUsageChance": 0.25,
+      "detectionRange": 42.0
+    },
+    "Normal": {
+      "reactionDelay": 0.22,
+      "aimJitterDegrees": 2.9,
+      "fireIntervalMultiplier": 1.15,
+      "strafeIntensity": 0.80,
+      "evadeThreshold": 0.35,
+      "rechargeSeekThreshold": 0.35,
+      "abilityUsageChance": 0.60,
+      "detectionRange": 52.0
+    },
+    "Hard": {
+      "reactionDelay": 0.09,
+      "aimJitterDegrees": 1.1,
+      "fireIntervalMultiplier": 1.0,
+      "strafeIntensity": 1.15,
+      "evadeThreshold": 0.45,
+      "rechargeSeekThreshold": 0.45,
+      "abilityUsageChance": 0.90,
+      "detectionRange": 62.0
+    }
+  }
+}

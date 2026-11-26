@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080E19"/>
+      <stop offset="100%" stop-color="#101B2E"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A6482"/>
+      <stop offset="100%" stop-color="#223044"/>
+    </linearGradient>
+    <linearGradient id="crimsonSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B3544"/>
+      <stop offset="100%" stop-color="#261B26"/>
+    </linearGradient>
+    <pattern id="bpGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#16263C" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#bpGrid)"/>
+
+  <!-- Header -->
+  <text x="48" y="48" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="3">02 // PROCEDURAL 3D DRONE MODELS</text>
+  <text x="48" y="72" fill="#00D9FF" font-family="Consolas, monospace" font-size="13" letter-spacing="2">HIERARCHICAL MESH ARCHITECTURE // BLUE VS RED MATERIAL VARIATIONS // DISTINCT SILHOUETTES</text>
+  <line x1="48" y1="88" x2="1232" y2="88" stroke="#263548" stroke-width="1.5"/>
+
+  <!-- COLUMN 1: PHANTOM -->
+  <g transform="translate(48,112)">
+    <rect width="374" height="568" rx="6" fill="#0C1524" stroke="#263548" stroke-width="1.5"/>
+    <rect width="374" height="44" rx="6" fill="#132238"/>
+    <text x="20" y="28" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">CLASS 01: PHANTOM</text>
+    <text x="354" y="28" text-anchor="end" fill="#985BFF" font-family="Consolas, monospace" font-size="12">SCOUT</text>
+
+    <!-- Front/Top Orthographic Silhouette -->
+    <g transform="translate(187,185)">
+      <circle cx="0" cy="0" r="95" fill="none" stroke="#1E324D" stroke-dasharray="4 4"/>
+      <!-- Swept Narrow Delta Wings -->
+      <polygon points="-24,-10 -150,35 -135,50 -20,25" fill="url(#steel)" stroke="#00D9FF" stroke-width="1.5"/>
+      <polygon points="24,-10 150,35 135,50 20,25" fill="url(#steel)" stroke="#00D9FF" stroke-width="1.5"/>
+      <!-- Two Lightweight Thrusters -->
+      <ellipse cx="-82" cy="18" rx="22" ry="12" fill="#121D2D" stroke="#00D9FF" stroke-width="2"/>
+      <ellipse cx="82" cy="18" rx="22" ry="12" fill="#121D2D" stroke="#00D9FF" stroke-width="2"/>
+      <!-- Sleek Dart Body -->
+      <polygon points="0,-68 30,-10 24,42 0,56 -24,42 -30,-10" fill="url(#steel)" stroke="#6884A6" stroke-width="1.8"/>
+      <!-- Small Energy Core -->
+      <circle cx="0" cy="-6" r="12" fill="#0A1422" stroke="#00D9FF" stroke-width="2"/>
+      <circle cx="0" cy="-6" r="7" fill="#00D9FF"/>
+      <!-- Vertical Stabilizer -->
+      <polygon points="0,-52 6,-82 -6,-82" fill="#263548" stroke="#00D9FF" stroke-width="1"/>
+    </g>
+
+    <!-- Component Legend -->
+    <g transform="translate(20,315)" font-family="Consolas, monospace" font-size="12" fill="#E6F6FF">
+      <text x="0" y="0" fill="#00D9FF" font-weight="700">GEOMETRY COMPOSITION:</text>
+      <text x="0" y="22">- Tapered Octagonal Fuselage (Custom Polygon)</text>
+      <text x="0" y="40">- Narrow Swept Delta Wings (Bevelled Panels)</text>
+      <text x="0" y="58">- Twin Ducted Micro-Thrusters (Torus + Cone)</text>
+      <text x="0" y="76">- Compact Cyan Core (UV Sphere r=0.18m)</text>
+      <text x="0" y="94">- Twin Forward Pulse Emitters (Capsules)</text>
+    </g>
+
+    <!-- Stats Bars -->
+    <g transform="translate(20,438)" font-family="Consolas, monospace" font-size="12">
+      <text x="0" y="0" fill="#8FA8C8">HEALTH: 80</text>
+      <rect x="115" y="-10" width="220" height="10" fill="#182436"/><rect x="115" y="-10" width="117" height="10" fill="#4ADE80"/>
+      <text x="0" y="26" fill="#8FA8C8">SHIELD: 40</text>
+      <rect x="115" y="16" width="220" height="10" fill="#182436"/><rect x="115" y="16" width="88" height="10" fill="#00D9FF"/>
+      <text x="0" y="52" fill="#8FA8C8">SPEED: 18 m/s</text>
+      <rect x="115" y="42" width="220" height="10" fill="#182436"/><rect x="115" y="42" width="210" height="10" fill="#985BFF"/>
+      <text x="0" y="78" fill="#8FA8C8">DAMAGE: 12</text>
+      <rect x="115" y="68" width="220" height="10" fill="#182436"/><rect x="115" y="68" width="105" height="10" fill="#FFB020"/>
+      <text x="0" y="108" fill="#00D9FF">HITBOX RADIUS: 0.85m | MASS: LIGHT</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 2: VANGUARD -->
+  <g transform="translate(453,112)">
+    <rect width="374" height="568" rx="6" fill="#0C1524" stroke="#00D9FF" stroke-width="1.8"/>
+    <rect width="374" height="44" rx="6" fill="#132A45"/>
+    <text x="20" y="28" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">CLASS 02: VANGUARD</text>
+    <text x="354" y="28" text-anchor="end" fill="#00D9FF" font-family="Consolas, monospace" font-size="12">ASSAULT</text>
+
+    <g transform="translate(187,185)">
+      <circle cx="0" cy="0" r="95" fill="none" stroke="#1E324D" stroke-dasharray="4 4"/>
+      <!-- Symmetrical Mechanical Wings -->
+      <polygon points="-48,-12 -148,-24 -162,18 -64,22" fill="url(#steel)" stroke="#6884A6" stroke-width="1.5"/>
+      <polygon points="48,-12 148,-24 162,18 64,22" fill="url(#steel)" stroke="#6884A6" stroke-width="1.5"/>
+      <!-- Two Prominent Side Thrusters -->
+      <ellipse cx="-110" cy="4" rx="34" ry="18" fill="#121D2D" stroke="#00D9FF" stroke-width="2.8"/>
+      <ellipse cx="110" cy="4" rx="34" ry="18" fill="#121D2D" stroke="#00D9FF" stroke-width="2.8"/>
+      <!-- Hexagonal Armored Central Body -->
+      <polygon points="-56,-34 0,-58 56,-34 66,18 32,46 -32,46 -66,18" fill="url(#steel)" stroke="#8FA8C8" stroke-width="2"/>
+      <!-- Large Circular Energy Core -->
+      <circle cx="0" cy="-4" r="22" fill="#080E19" stroke="#00D9FF" stroke-width="2.5"/>
+      <circle cx="0" cy="-4" r="14" fill="#00D9FF"/>
+      <!-- Stabilizer Fins -->
+      <polygon points="-32,-44 -54,-80 -18,-48" fill="#263548" stroke="#00D9FF" stroke-width="1.2"/>
+      <polygon points="32,-44 54,-80 18,-48" fill="#263548" stroke="#00D9FF" stroke-width="1.2"/>
+    </g>
+
+    <g transform="translate(20,315)" font-family="Consolas, monospace" font-size="12" fill="#E6F6FF">
+      <text x="0" y="0" fill="#00D9FF" font-weight="700">GEOMETRY COMPOSITION:</text>
+      <text x="0" y="22">- Hexagonal Armored Hull (Bevelled Cuboids)</text>
+      <text x="0" y="40">- Symmetrical Layered Steel Wings</text>
+      <text x="0" y="58">- Large Side Hover Rings (Torus + Exhaust)</text>
+      <text x="0" y="76">- Prominent Circular Energy Core (r=0.32m)</text>
+      <text x="0" y="94">- Dual Rear Propulsion + Ventral Stabilizers</text>
+    </g>
+
+    <g transform="translate(20,438)" font-family="Consolas, monospace" font-size="12">
+      <text x="0" y="0" fill="#8FA8C8">HEALTH: 100</text>
+      <rect x="115" y="-10" width="220" height="10" fill="#182436"/><rect x="115" y="-10" width="146" height="10" fill="#4ADE80"/>
+      <text x="0" y="26" fill="#8FA8C8">SHIELD: 60</text>
+      <rect x="115" y="16" width="220" height="10" fill="#182436"/><rect x="115" y="16" width="132" height="10" fill="#00D9FF"/>
+      <text x="0" y="52" fill="#8FA8C8">SPEED: 13 m/s</text>
+      <rect x="115" y="42" width="220" height="10" fill="#182436"/><rect x="115" y="42" width="152" height="10" fill="#985BFF"/>
+      <text x="0" y="78" fill="#8FA8C8">DAMAGE: 18</text>
+      <rect x="115" y="68" width="220" height="10" fill="#182436"/><rect x="115" y="68" width="158" height="10" fill="#FFB020"/>
+      <text x="0" y="108" fill="#00D9FF">HITBOX RADIUS: 1.05m | MASS: MEDIUM</text>
+    </g>
+  </g>
+
+  <!-- COLUMN 3: TITAN (Shown in Enemy Crimson Team Variation) -->
+  <g transform="translate(858,112)">
+    <rect width="374" height="568" rx="6" fill="#0C1524" stroke="#FF365D" stroke-width="1.5"/>
+    <rect width="374" height="44" rx="6" fill="#2A1624"/>
+    <text x="20" y="28" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">CLASS 03: TITAN</text>
+    <text x="354" y="28" text-anchor="end" fill="#FF365D" font-family="Consolas, monospace" font-size="12">HEAVY // RED VARIANT</text>
+
+    <g transform="translate(187,185)">
+      <circle cx="0" cy="0" r="95" fill="none" stroke="#361E2A" stroke-dasharray="4 4"/>
+      <!-- Heavy Armored Sponsons -->
+      <rect x="-152" y="-26" width="76" height="58" rx="6" fill="url(#crimsonSteel)" stroke="#FF365D" stroke-width="2"/>
+      <rect x="76" y="-26" width="76" height="58" rx="6" fill="url(#crimsonSteel)" stroke="#FF365D" stroke-width="2"/>
+      <!-- Twin Heavy Quad-Turbines -->
+      <circle cx="-114" cy="3" r="22" fill="#120E18" stroke="#FF365D" stroke-width="2.5"/>
+      <circle cx="114" cy="3" r="22" fill="#120E18" stroke="#FF365D" stroke-width="2.5"/>
+      <!-- Large Reinforced Body -->
+      <polygon points="-78,-48 78,-48 92,0 74,54 -74,54 -92,0" fill="url(#crimsonSteel)" stroke="#8F6070" stroke-width="2.2"/>
+      <!-- Thick Armor Shoulder Plates -->
+      <rect x="-66" y="-42" width="132" height="22" rx="3" fill="#3B2532" stroke="#FFB020" stroke-width="1.2"/>
+      <!-- Multiple Energy Indicators + Heavy Core -->
+      <circle cx="0" cy="8" r="20" fill="#120A12" stroke="#FF365D" stroke-width="2.5"/>
+      <circle cx="0" cy="8" r="12" fill="#FF365D"/>
+      <rect x="-46" y="4" width="14" height="8" fill="#FFB020"/>
+      <rect x="32" y="4" width="14" height="8" fill="#FFB020"/>
+      <!-- Heavy Twin Cannons -->
+      <rect x="-56" y="48" width="16" height="22" fill="#263548" stroke="#FF365D" stroke-width="1"/>
+      <rect x="40" y="48" width="16" height="22" fill="#263548" stroke="#FF365D" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(20,315)" font-family="Consolas, monospace" font-size="12" fill="#E6F6FF">
+      <text x="0" y="0" fill="#FF365D" font-weight="700">GEOMETRY COMPOSITION:</text>
+      <text x="0" y="22">- Broad Reinforced Chassis (Chamfered Armor)</text>
+      <text x="0" y="40">- Heavy Armored Turbine Sponsons (x2)</text>
+      <text x="0" y="58">- Multi-Node Core + Amber Capacitor Strips</text>
+      <text x="0" y="76">- Heavy Twin Emitter Barrels (Cylinders)</text>
+      <text x="0" y="94">- Shared Mesh Instancing w/ Team Material</text>
+    </g>
+
+    <g transform="translate(20,438)" font-family="Consolas, monospace" font-size="12">
+      <text x="0" y="0" fill="#8FA8C8">HEALTH: 150</text>
+      <rect x="115" y="-10" width="220" height="10" fill="#182436"/><rect x="115" y="-10" width="220" height="10" fill="#4ADE80"/>
+      <text x="0" y="26" fill="#8FA8C8">SHIELD: 100</text>
+      <rect x="115" y="16" width="220" height="10" fill="#182436"/><rect x="115" y="16" width="220" height="10" fill="#00D9FF"/>
+      <text x="0" y="52" fill="#8FA8C8">SPEED: 9 m/s</text>
+      <rect x="115" y="42" width="220" height="10" fill="#182436"/><rect x="115" y="42" width="105" height="10" fill="#985BFF"/>
+      <text x="0" y="78" fill="#8FA8C8">DAMAGE: 25</text>
+      <rect x="115" y="68" width="220" height="10" fill="#182436"/><rect x="115" y="68" width="220" height="10" fill="#FFB020"/>
+      <text x="0" y="108" fill="#FF365D">HITBOX RADIUS: 1.35m | MASS: HEAVY</text>
+    </g>
+  </g>
+</svg>

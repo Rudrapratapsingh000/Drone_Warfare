@@ -1,0 +1,24 @@
+{
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "fullscreen": false,
+    "vsync": true
+  },
+  "rendering": {
+    "graphicsQuality": "High",
+    "particleQuality": "High",
+    "fovDegrees": 75.0,
+    "boostFovDelta": 8.0,
+    "precisionFovDegrees": 50.0,
+    "shadowMapSize": 2048,
+    "enableShadows": true,
+    "enableBloom": true,
+    "fogDensity": 0.0105
+  },
+  "audio": {
+    "masterVolume": 0.80,
+    "musicVolume": 0.55,
+    "effectsVolume": 0.85
+  }
+}

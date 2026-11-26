@@ -1,0 +1,57 @@
+{
+  "title": "DRONE WARFARE",
+  "subtitle": "BATTLE FOR THE CORE",
+  "version": "1.0.0",
+  "match": {
+    "durationSeconds": 300,
+    "scoreLimit": 25,
+    "countdownSeconds": 3.0,
+    "respawnDelaySeconds": 3.0,
+    "spawnProtectionSeconds": 2.0,
+    "friendlyFire": false,
+    "botOnlyMode": false
+  },
+  "combat": {
+    "pulse": {
+      "speed": 62.0,
+      "lifetime": 1.6,
+      "cooldown": 0.17,
+      "energyCost": 6.5,
+      "damageMultiplier": 1.0,
+      "radius": 0.18,
+      "splashRadius": 0.0
+    },
+    "orb": {
+      "speed": 34.0,
+      "lifetime": 2.4,
+      "cooldown": 0.65,
+      "energyCost": 22.0,
+      "damageMultiplier": 2.1,
+      "radius": 0.36,
+      "splashRadius": 3.0
+    },
+    "shieldAbility": {
+      "duration": 3.5,
+      "cooldown": 10.0,
+      "energyCost": 25.0,
+      "damageMitigation": 0.70,
+      "regenBoost": 12.0
+    },
+    "surgeAbility": {
+      "duration": 4.0,
+      "cooldown": 12.0,
+      "energyRestore": 35.0,
+      "fireRateMultiplier": 1.45,
+      "shockwaveRadius": 7.5,
+      "shockwaveForce": 18.0
+    },
+    "energyRegenPerSecond": 15.0,
+    "energyRegenDelay": 0.55,
+    "shieldRegenPerSecond": 10.0,
+    "shieldRegenDelay": 3.5
+  },
+  "playerDefaults": {
+    "selectedDrone": "Vanguard",
+    "aiDifficulty": "Normal"
+  }
+}

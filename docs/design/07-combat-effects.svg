@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="shieldGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="50%" stop-color="#00D9FF" stop-opacity="0.06"/>
+      <stop offset="88%" stop-color="#00D9FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E6F6FF" stop-opacity="0.8"/>
+    </radialGradient>
+    <radialGradient id="expGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E6F6FF"/>
+      <stop offset="30%" stop-color="#FFB020"/>
+      <stop offset="70%" stop-color="#FF365D" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FF365D" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow7" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="#080E19"/>
+  <text x="48" y="44" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3">07 // COMBAT VISUAL EFFECTS &amp; PARTICLE SYSTEM</text>
+  <text x="48" y="68" fill="#00D9FF" font-family="Consolas, monospace" font-size="13" letter-spacing="2">POOLED GPU BILLBOARD PARTICLES // ADDITIVE ENERGY BLENDING // ALPHA SMOKE &amp; DEBRIS</text>
+
+  <!-- 2x4 Grid of VFX Cards -->
+  <!-- Card 1: Energy Shield -->
+  <g transform="translate(48,96)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <circle cx="140" cy="122" r="76" fill="url(#shieldGrad)" stroke="#00D9FF" stroke-width="2" filter="url(#glow7)"/>
+    <polygon points="140,70 185,96 185,148 140,174 95,148 95,96" fill="none" stroke="#00D9FF" stroke-opacity="0.5"/>
+    <polygon points="116,122 140,110 164,122 152,134 128,134" fill="#263548" stroke="#E6F6FF"/>
+    <text x="140" y="236" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">ENERGY SHIELD [Q]</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">FRESNEL + HEX SHELL SHADER</text>
+  </g>
+
+  <!-- Card 2: Pulse & Orb Projectiles -->
+  <g transform="translate(348,96)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <line x1="42" y1="95" x2="210" y2="95" stroke="#00D9FF" stroke-width="6" filter="url(#glow7)"/>
+    <circle cx="215" cy="95" r="12" fill="#E6F6FF"/>
+    <line x1="42" y1="158" x2="185" y2="158" stroke="#985BFF" stroke-width="4" opacity="0.6"/>
+    <circle cx="195" cy="158" r="22" fill="#985BFF" filter="url(#glow7)"/>
+    <circle cx="195" cy="158" r="11" fill="#E6F6FF"/>
+    <text x="140" y="236" text-anchor="middle" fill="#985BFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">PULSE &amp; CHARGED ORB</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">SWEPT RAYCAST + TRAIL POOL</text>
+  </g>
+
+  <!-- Card 3: Destruction Explosion -->
+  <g transform="translate(648,96)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <circle cx="140" cy="122" r="72" fill="url(#expGrad)"/>
+    <circle cx="105" cy="90" r="4" fill="#FFB020"/><circle cx="182" cy="86" r="5" fill="#FF365D"/>
+    <circle cx="176" cy="160" r="4" fill="#FFB020"/><circle cx="96" cy="154" r="4" fill="#FF365D"/>
+    <text x="140" y="236" text-anchor="middle" fill="#FFB020" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">DESTRUCTION BURST</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">RADIAL SPARKS + SHOCKWAVE</text>
+  </g>
+
+  <!-- Card 4: Thruster Exhaust & Boost -->
+  <g transform="translate(948,96)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <rect x="65" y="96" width="52" height="52" rx="6" fill="#263548" stroke="#6884A6"/>
+    <polygon points="117,104 240,122 117,140" fill="#00D9FF" filter="url(#glow7)"/>
+    <polygon points="117,112 200,122 117,132" fill="#E6F6FF"/>
+    <text x="140" y="236" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">THRUSTER &amp; BOOST</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">VELOCITY-SCALED PLUME</text>
+  </g>
+
+  <!-- Row 2 -->
+  <!-- Card 5: Shield & Hull Impact -->
+  <g transform="translate(48,402)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <circle cx="140" cy="122" r="20" fill="#E6F6FF" filter="url(#glow7)"/>
+    <path d="M 140,122 L 90,72 M 140,122 L 195,80 M 140,122 L 80,150 M 140,122 L 190,170" stroke="#00D9FF" stroke-width="2.5"/>
+    <text x="140" y="236" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">SPARK &amp; SHIELD IMPACT</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">NORMAL-ALIGNED RICOCHET</text>
+  </g>
+
+  <!-- Card 6: Reactor Column -->
+  <g transform="translate(348,402)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <rect x="115" y="42" width="50" height="156" fill="#00D9FF" opacity="0.55" filter="url(#glow7)"/>
+    <rect x="130" y="42" width="20" height="156" fill="#E6F6FF"/>
+    <ellipse cx="140" cy="78" rx="64" ry="14" fill="none" stroke="#985BFF" stroke-width="3"/>
+    <ellipse cx="140" cy="158" rx="64" ry="14" fill="none" stroke="#00D9FF" stroke-width="3"/>
+    <text x="140" y="236" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">REACTOR CORE BEAM</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">RISING ION PARTICLES + RINGS</text>
+  </g>
+
+  <!-- Card 7: Respawn Materialization -->
+  <g transform="translate(648,402)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <ellipse cx="140" cy="166" rx="58" ry="16" fill="none" stroke="#4ADE80" stroke-width="2.5"/>
+    <ellipse cx="140" cy="130" rx="58" ry="16" fill="none" stroke="#00D9FF" stroke-width="2"/>
+    <ellipse cx="140" cy="94" rx="58" ry="16" fill="none" stroke="#4ADE80" stroke-width="1.5"/>
+    <text x="140" y="236" text-anchor="middle" fill="#4ADE80" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">RESPAWN RINGS</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">2.0S SPAWN PROTECTION AURA</text>
+  </g>
+
+  <!-- Card 8: Environmental Dust & Debris -->
+  <g transform="translate(948,402)">
+    <rect width="280" height="282" rx="6" fill="#0C1524" stroke="#263548"/>
+    <polygon points="90,90 112,82 118,104 94,108" fill="#48617F"/>
+    <polygon points="158,132 184,126 176,152 152,146" fill="#263548" stroke="#FFB020"/>
+    <circle cx="70" cy="145" r="3" fill="#8FA8C8" opacity="0.5"/>
+    <circle cx="195" cy="84" r="3.5" fill="#00D9FF" opacity="0.5"/>
+    <circle cx="132" cy="68" r="2.5" fill="#8FA8C8" opacity="0.5"/>
+    <text x="140" y="236" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">DEBRIS &amp; FOUNDRY DUST</text>
+    <text x="140" y="258" text-anchor="middle" fill="#8FA8C8" font-family="Consolas, monospace" font-size="11">QUALITY-SCALED POOL CAP</text>
+  </g>
+</svg>

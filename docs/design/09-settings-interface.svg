@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#080E19"/>
+
+  <!-- Header -->
+  <rect width="1280" height="72" fill="#0B1424" stroke="#263548"/>
+  <text x="48" y="45" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3">09 // SETTINGS &amp; CONFIGURATION</text>
+  <text x="1232" y="43" text-anchor="end" fill="#8FA8C8" font-family="Consolas, monospace" font-size="12">PERSISTED TO config/settings_user.json</text>
+
+  <!-- Settings Container -->
+  <g transform="translate(120,104)">
+    <rect width="1040" height="500" rx="8" fill="#0C1524" stroke="#263548" stroke-width="1.5"/>
+
+    <!-- Left Column: Display & Graphics -->
+    <g transform="translate(36,34)" font-family="Consolas, monospace" font-size="13" fill="#E6F6FF">
+      <text x="0" y="0" fill="#00D9FF" font-size="14" font-weight="700">DISPLAY &amp; GRAPHICS</text>
+      <line x1="0" y1="14" x2="450" y2="14" stroke="#263548"/>
+
+      <text x="0" y="52">RESOLUTION</text>
+      <rect x="210" y="32" width="240" height="32" rx="4" fill="#132238" stroke="#00D9FF"/>
+      <text x="330" y="53" text-anchor="middle" fill="#E6F6FF">&lt;  1280 x 720  &gt;</text>
+
+      <text x="0" y="106">FULLSCREEN MODE</text>
+      <rect x="210" y="86" width="240" height="32" rx="4" fill="#132238" stroke="#263548"/>
+      <text x="330" y="107" text-anchor="middle" fill="#8FA8C8">WINDOWED [OFF]</text>
+
+      <text x="0" y="160">GRAPHICS QUALITY</text>
+      <rect x="210" y="140" width="240" height="32" rx="4" fill="#132238" stroke="#00D9FF"/>
+      <text x="330" y="161" text-anchor="middle" fill="#4ADE80">&lt;  HIGH  &gt;</text>
+
+      <text x="0" y="214">PARTICLE QUALITY</text>
+      <rect x="210" y="194" width="240" height="32" rx="4" fill="#132238" stroke="#00D9FF"/>
+      <text x="330" y="215" text-anchor="middle" fill="#4ADE80">&lt;  HIGH  &gt;</text>
+
+      <text x="0" y="268">FIELD OF VIEW</text>
+      <rect x="210" y="256" width="180" height="10" rx="5" fill="#182436"/>
+      <rect x="210" y="256" width="115" height="10" rx="5" fill="#00D9FF"/>
+      <circle cx="325" cy="261" r="8" fill="#E6F6FF"/>
+      <text x="415" y="266" fill="#00D9FF">75°</text>
+    </g>
+
+    <!-- Right Column: Controls, Audio & AI -->
+    <g transform="translate(550,34)" font-family="Consolas, monospace" font-size="13" fill="#E6F6FF">
+      <text x="0" y="0" fill="#985BFF" font-size="14" font-weight="700">CONTROLS, AUDIO &amp; AI</text>
+      <line x1="0" y1="14" x2="450" y2="14" stroke="#263548"/>
+
+      <text x="0" y="52">MOUSE SENSITIVITY</text>
+      <rect x="210" y="40" width="180" height="10" rx="5" fill="#182436"/>
+      <rect x="210" y="40" width="90" height="10" rx="5" fill="#00D9FF"/>
+      <circle cx="300" cy="45" r="8" fill="#E6F6FF"/>
+      <text x="415" y="50" fill="#00D9FF">1.00x</text>
+
+      <text x="0" y="106">MASTER VOLUME</text>
+      <rect x="210" y="94" width="180" height="10" rx="5" fill="#182436"/>
+      <rect x="210" y="94" width="144" height="10" rx="5" fill="#4ADE80"/>
+      <circle cx="354" cy="99" r="8" fill="#E6F6FF"/>
+      <text x="415" y="104" fill="#4ADE80">80%</text>
+
+      <text x="0" y="160">MUSIC VOLUME</text>
+      <rect x="210" y="148" width="180" height="10" rx="5" fill="#182436"/>
+      <rect x="210" y="148" width="108" height="10" rx="5" fill="#985BFF"/>
+      <circle cx="318" cy="153" r="8" fill="#E6F6FF"/>
+      <text x="415" y="158" fill="#985BFF">60%</text>
+
+      <text x="0" y="214">EFFECTS VOLUME</text>
+      <rect x="210" y="202" width="180" height="10" rx="5" fill="#182436"/>
+      <rect x="210" y="202" width="153" height="10" rx="5" fill="#00D9FF"/>
+      <circle cx="363" cy="207" r="8" fill="#E6F6FF"/>
+      <text x="415" y="212" fill="#00D9FF">85%</text>
+
+      <text x="0" y="268">DEFAULT AI DIFFICULTY</text>
+      <rect x="210" y="248" width="240" height="32" rx="4" fill="#132238" stroke="#FFB020"/>
+      <text x="330" y="269" text-anchor="middle" fill="#FFB020">&lt;  NORMAL  &gt;</text>
+    </g>
+
+    <!-- Keybinding Quick Strip -->
+    <g transform="translate(36,370)">
+      <rect width="968" height="96" rx="4" fill="#080E19" stroke="#1E324D"/>
+      <text x="18" y="26" fill="#00D9FF" font-family="Consolas, monospace" font-size="12" font-weight="700">ACTIVE FLIGHT &amp; COMBAT BINDINGS:</text>
+      <text x="18" y="54" fill="#E6F6FF" font-family="Consolas, monospace" font-size="12">MOVE: WASD | ASCEND/DESCEND: SPACE / LCTRL | BOOST: LSHIFT | FIRE: LMB | AIM: RMB | SHIELD: Q</text>
+      <text x="18" y="76" fill="#8FA8C8" font-family="Consolas, monospace" font-size="12">ABILITY: E | CAMERA: V | EMITTERS: 1 / 2 | SCOREBOARD: TAB | MINIMAP: M | DEBUG: F3 | PAUSE: ESC</text>
+    </g>
+  </g>
+
+  <!-- Bottom Action Bar -->
+  <g transform="translate(270,634)">
+    <rect width="220" height="52" rx="4" fill="#0D3A54" stroke="#00D9FF" stroke-width="2"/>
+    <text x="110" y="33" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800">APPLY</text>
+
+    <rect x="260" width="220" height="52" rx="4" fill="#1D1724" stroke="#FFB020" stroke-width="1.8"/>
+    <text x="370" y="33" text-anchor="middle" fill="#FFB020" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">RESET DEFAULTS</text>
+
+    <rect x="520" width="220" height="52" rx="4" fill="#111C2D" stroke="#263548" stroke-width="1.8"/>
+    <text x="630" y="33" text-anchor="middle" fill="#E6F6FF" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">BACK</text>
+  </g>
+</svg>

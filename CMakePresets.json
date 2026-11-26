@@ -1,0 +1,34 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "winlibs-release",
+      "displayName": "WinLibs MinGW-w64 UCRT Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "winlibs-debug",
+      "displayName": "WinLibs MinGW-w64 UCRT Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "winlibs-release", "configurePreset": "winlibs-release" },
+    { "name": "winlibs-debug", "configurePreset": "winlibs-debug" }
+  ],
+  "testPresets": [
+    {
+      "name": "winlibs-release",
+      "configurePreset": "winlibs-release",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
